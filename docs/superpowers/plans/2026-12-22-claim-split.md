@@ -143,8 +143,9 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       ```
 
 - [ ] **Step 6: Run the clean-install toolchain gate.**
-      Run: `c=$(mktemp -d); trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && node --test tests/toolchain.test.mjs`
-      Expected: PASS; one test green. Compile/start scripts are exercised once their TypeScript sources are introduced.
+      Run: `c=$(mktemp -d) || exit 1; trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && node --test tests/toolchain.test.mjs && printf '%s\n' PASS`
+      Expected: PASS
+      Compile/start scripts are exercised once their TypeScript sources are introduced.
 
 - [ ] **Step 7: Commit (kernel-performed — no agent runs this).**
       Message: `build: pin the Claim Split toolchain`
@@ -182,15 +183,19 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       const bad = (reason) => ({ kind: 'unavailable', reason });
       test('true, false and supported types are evaluated, not hardcoded', () => {
         assert.deepEqual(evaluatePair(tx, op), { kind: 'ready', hash, id, successful: true, type: 'create_account' });
-        assert.deepEqual(evaluatePair({ ...tx, successful: false },
-          { ...op, transaction_successful: false, type: 'set_options' }),
-          { kind: 'ready', hash, id, successful: false, type: 'set_options' });
+        assert.deepEqual(evaluatePair({ ...tx, successful: false }, { ...op, transaction_successful: false }),
+          { kind: 'ready', hash, id, successful: false, type: 'create_account' });
+        assert.deepEqual(evaluatePair(tx, { ...op, type: 'set_options' }),
+          { kind: 'ready', hash, id, successful: true, type: 'set_options' });
       });
       test('unsupported or untyped fields win over a linkage error', () => {
         for (const wrong of [
           { ...op, id: Number(id) }, { ...op, type: 'payment' }, { ...op, transaction_successful: 'true' },
           { ...op, type: null }, [], null
-        ]) assert.deepEqual(evaluatePair({ ...tx, id: otherHash }, wrong), bad('malformed'));
+        ]) {
+          assert.deepEqual(evaluatePair({ ...tx, id: otherHash }, wrong), bad('malformed'));
+          assert.deepEqual(evaluatePair({ ...tx, operation_count: 1.5 }, wrong), bad('malformed'));
+        }
         for (const wrong of [
           { ...tx, hash: 10 }, { ...tx, operation_count: '1' }, { ...tx, successful: 'true' },
           { ...tx, operation_count: Number.NaN }, { id: hash }, [], null
@@ -201,7 +206,8 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
           [{ ...tx, hash: otherHash }, op], [{ ...tx, id: otherHash }, op],
           [tx, { ...op, id: otherId }], [tx, { ...op, transaction_hash: otherHash }],
           [tx, { ...op, id: otherId, transaction_hash: otherHash }],
-          [{ ...tx, operation_count: 2 }, op], [tx, { ...op, transaction_successful: false }]
+          [{ ...tx, operation_count: 2 }, op], [{ ...tx, operation_count: 1.5 }, op],
+          [tx, { ...op, transaction_successful: false }]
         ]) assert.deepEqual(evaluatePair(t, o), bad('mismatch'));
       });
       test('read exactly two fixed parallel GETs, no-store, no redirect, shared abort signal', async () => {
@@ -285,7 +291,7 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
         if (!object(transaction) || !object(operation) ||
           typeof transaction.id !== 'string' || typeof transaction.hash !== 'string' ||
           typeof transaction.successful !== 'boolean' || typeof transaction.operation_count !== 'number' ||
-          !Number.isSafeInteger(transaction.operation_count) ||
+          !Number.isFinite(transaction.operation_count) ||
           typeof operation.id !== 'string' || typeof operation.transaction_hash !== 'string' ||
           typeof operation.transaction_successful !== 'boolean' ||
           (operation.type !== 'create_account' && operation.type !== 'set_options')) {
@@ -343,8 +349,9 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       ```
 
 - [ ] **Step 4: Run the clean-install proof gate.**
-      Run: `c=$(mktemp -d); trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && npm test`
-      Expected: PASS; toolchain and evidence tests green; asserts use only local fake responses and loopback.
+      Run: `c=$(mktemp -d) || exit 1; trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && npm test && printf '%s\n' PASS`
+      Expected: PASS
+      This gate asserts only against local fake responses and loopback.
 
 - [ ] **Step 5: Commit (kernel-performed — no agent runs this).**
       Message: `feat: validate the exact public Testnet evidence pair`
@@ -705,8 +712,9 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       ```
 
 - [ ] **Step 7: Run the clean-install application gate.**
-      Run: `c=$(mktemp -d); trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && npm test`
-      Expected: PASS; actual loopback HTTP, adapter, body abort, proof priority and local route assertions all green; no live result claimed yet.
+      Run: `c=$(mktemp -d) || exit 1; trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && npm test && printf '%s\n' PASS`
+      Expected: PASS
+      The gate exercises actual loopback HTTP, adapter, body abort, priority and local routing; it is not a live proof.
 
 - [ ] **Step 8: Commit (kernel-performed — no agent runs this).**
       Message: `feat: render the one-click exhibit review locally`
@@ -739,9 +747,11 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
         const pendingRequest = new Promise((resolve) => { entered = resolve; });
         const checker = async () => {
           count += 1;
-          if (count === 1) return { kind: 'ready', hash, id, successful: false, type: 'set_options' };
-          if (count === 2) { entered(); return delayed; }
-          if (count === 3) return { kind: 'unavailable', reason: 'mismatch' };
+          if (count === 1) return { kind: 'ready', hash, id, successful: true, type: 'create_account' };
+          if (count === 2) return { kind: 'ready', hash, id, successful: false, type: 'create_account' };
+          if (count === 3) return { kind: 'ready', hash, id, successful: true, type: 'set_options' };
+          if (count === 4) { entered(); return delayed; }
+          if (count === 5) return { kind: 'unavailable', reason: 'mismatch' };
           return { kind: 'ready', hash, id, successful: 'true', type: 'create_account' };
         };
 
@@ -755,9 +765,19 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
             await page.keyboard.press('Tab');
             assert.equal(await page.evaluate(() => document.activeElement?.id), 'check');
             await page.keyboard.press('Enter');
-            await expectVisibleText(page, 'tx-status', 'Conflicts');
-            await expectVisibleText(page, 'op-status', 'Matches');
+            await expectVisibleText(page, 'tx-status', 'Matches');
+            await expectVisibleText(page, 'op-status', 'Conflicts');
             await expectVisibleText(page, 'scope-status', 'Outside this source');
+            await button.click();
+            await expectVisibleText(page, 'tx-status', 'Conflicts');
+            await expectVisibleText(page, 'op-status', 'Conflicts');
+            assert.match(await page.locator('#tx-reason').textContent(), /successful: false/);
+            assert.match(await page.locator('#op-reason').textContent(), /create_account/);
+            await button.click();
+            await expectVisibleText(page, 'tx-status', 'Matches');
+            await expectVisibleText(page, 'op-status', 'Matches');
+            assert.match(await page.locator('#tx-reason').textContent(), /successful: true/);
+            assert.match(await page.locator('#op-reason').textContent(), /set_options/);
             assert.equal(await page.getByText('Live Stellar Testnet · Horizon', { exact: true }).isVisible(), true);
             assert.ok((await page.locator('#details-tx').textContent()).includes(hash));
 
@@ -776,7 +796,7 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
             assert.equal(await page.locator('#details-tx').textContent(), '');
             assert.equal(await page.locator('#details-op').textContent(), '');
             await button.dispatchEvent('click');
-            assert.equal(count, 2);
+            assert.equal(count, 4);
             await page.clock.runFor(15_010);
             await expectVisibleText(page, 'tx-status', 'Unavailable');
             await expectVisibleText(page, 'op-status', 'Unavailable');
@@ -795,7 +815,7 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
             await expectVisibleText(page, 'op-status', 'Unavailable');
             assert.match(await page.locator('#op-reason').textContent(), /couldn’t be read/);
             assert.equal(await page.locator('#details').isVisible(), false);
-            assert.equal(count, 4);
+            assert.equal(count, 6);
           } finally {
             finish({ kind: 'unavailable', reason: 'transport' });
           }
@@ -809,12 +829,15 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       import assert from 'node:assert/strict';
       import { mkdtemp } from 'node:fs/promises';
       import { join } from 'node:path';
-      import { withBrowserApp, expectVisibleText, hash, id } from './harness.mjs';
+      import { withStartedApp, expectVisibleText, hash, id } from './harness.mjs';
 
       const captureRoot = '/tmp';
-      test('live browser: one actual Testnet click yields the exact three outcomes and sources', { timeout: 40_000 }, async () => {
-        await withBrowserApp(async (page, url) => {
-          await page.goto(url);
+      test('live browser: one actual Testnet click yields the exact three outcomes and sources', { timeout: 65_000 }, async () => {
+        await withStartedApp(async (page, url) => {
+          assert.equal(url, 'http://127.0.0.1:4173/');
+          const navigation = await page.goto(url);
+          assert.equal(navigation.status(), 200);
+          assert.equal(new URL(page.url()).href, url);
           assert.equal(await page.getByText('Not checked yet', { exact: true }).count(), 3);
           assert.equal(await page.locator('#details').isVisible(), false);
           const api = '/api/check';
@@ -1158,10 +1181,12 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       }
       ```
 
-- [ ] **Step 6: Write `tests/browser/harness.mjs`.** The runner only allows browser loopback asset/API requests; the actual server makes public Horizon GETs only when no checker was injected. Isolate binary extraction and browser cache, then remove them.
+- [ ] **Step 6: Write `tests/browser/harness.mjs`.** The runner only allows browser loopback asset/API requests. Offline uses the injected server on an ephemeral port; live must launch its own documented npm start, wait for its successful-bind message, verify the fixed URL and kill only its process group. A pre-existing listener cannot produce that owned readiness message. Isolate browser extraction and caches, then remove them.
       ```js
       import assert from 'node:assert/strict';
       import { once } from 'node:events';
+      import { spawn } from 'node:child_process';
+      import { setTimeout as delay } from 'node:timers/promises';
       import { mkdtemp, mkdir, rm } from 'node:fs/promises';
       import { tmpdir } from 'node:os';
       import { join } from 'node:path';
@@ -1179,12 +1204,11 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
         assert.equal(await page.locator('#' + id).textContent(), text);
       }
 
-      export async function withBrowserApp(work, checker) {
+      async function withBrowser(work) {
         assert.equal(process.platform, 'linux');
         assert.equal(process.arch, 'x64');
         const root = await mkdtemp(join(tmpdir(), 'claim-split-browser-'));
         const env = { TMPDIR: process.env.TMPDIR, XDG_CACHE_HOME: process.env.XDG_CACHE_HOME };
-        let server;
         let browser;
         try {
           process.env.TMPDIR = root;
@@ -1194,22 +1218,11 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
           browser = await chromium.launch({
             executablePath: await binary.executablePath(), args: binary.args, headless: true, timeout: 20_000
           });
-          server = checker === undefined ? createClaimServer() : createClaimServer(checker);
-          server.listen(0, '127.0.0.1');
-          await once(server, 'listening');
-          const origin = 'http://127.0.0.1:' + server.address().port;
-          const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
-          await context.route('**/*', (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-          const page = await context.newPage();
-          await work(page, origin + '/');
+          await work(browser);
         } finally {
           try {
             if (browser !== undefined) await browser.close();
           } finally {
-            if (server?.listening) {
-              server.closeAllConnections();
-              await new Promise((resolve) => server.close(resolve));
-            }
             for (const [key, previous] of Object.entries(env)) {
               if (previous === undefined) delete process.env[key];
               else process.env[key] = previous;
@@ -1218,11 +1231,98 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
           }
         }
       }
+
+      async function visit(browser, work, origin) {
+        const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+        try {
+          await context.route('**/*', (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+          await work(await context.newPage(), origin + '/');
+        } finally {
+          await context.close();
+        }
+      }
+
+      export async function withBrowserApp(work, checker) {
+        assert.equal(typeof checker, 'function');
+        await withBrowser(async (browser) => {
+          const server = createClaimServer(checker);
+          server.listen(0, '127.0.0.1');
+          await once(server, 'listening');
+          try {
+            await visit(browser, work, 'http://127.0.0.1:' + server.address().port);
+          } finally {
+            server.closeAllConnections();
+            await new Promise((resolve) => server.close(resolve));
+          }
+        });
+      }
+
+      function signalGroup(child, signal) {
+        if (child.pid === undefined) return false;
+        try {
+          process.kill(-child.pid, signal);
+          return true;
+        } catch (error) {
+          if (error.code === 'ESRCH') return false;
+          throw error;
+        }
+      }
+
+      export async function withStartedApp(work) {
+        const origin = 'http://127.0.0.1:4173';
+        const readyLine = 'Claim Split: ' + origin + '/';
+        await withBrowser(async (browser) => {
+          const cache = await mkdtemp(join(tmpdir(), 'claim-split-start-cache-'));
+          let child;
+          let closed;
+          let closePromise;
+          try {
+            child = spawn('npm', ['start'], {
+              cwd: new URL('../../', import.meta.url), detached: true, stdio: ['ignore', 'pipe', 'pipe'],
+              env: { ...process.env, npm_config_cache: cache }
+            });
+            closePromise = new Promise((resolve) => child.once('close', (code, signal) => {
+              closed = { code, signal };
+              resolve(closed);
+            }));
+            let output = '';
+            let stderr = '';
+            child.stderr.setEncoding('utf8').on('data', (text) => { stderr = (stderr + text).slice(-4000); });
+            const startup = new Promise((resolve, reject) => {
+              child.once('error', reject);
+              child.stdout.setEncoding('utf8').on('data', (text) => {
+                output = (output + text).slice(-4000);
+                if (output.split(/\r?\n/).includes(readyLine)) resolve(true);
+              });
+            });
+            const state = await Promise.race([
+              startup,
+              closePromise.then(() => false),
+              delay(18_000, false, { ref: false })
+            ]);
+            assert.equal(state, true, 'Owned npm start did not bind fixed loopback URL. ' + stderr);
+            assert.equal(closed, undefined, 'Owned npm start exited before the browser proof');
+            await visit(browser, work, origin);
+            assert.equal(closed, undefined, 'Owned npm start exited during the browser proof');
+          } finally {
+            try {
+              if (child && signalGroup(child, 'SIGTERM')) {
+                await Promise.race([closePromise, delay(1_500, undefined, { ref: false })]);
+                signalGroup(child, 'SIGKILL');
+                await closePromise;
+              }
+            } finally {
+              await rm(cache, { recursive: true, force: true });
+            }
+          }
+        });
+      }
       ```
 
 - [ ] **Step 7: Run the clean-install browser and full product gate.** Re-run as written on the accepted build commit immediately before the demo. For a screenshot, prefix the gate with `export CLAIM_SPLIT_LIVE_SCREENSHOT=1;` and keep the resulting PNG with private authorized demo assets; the README marker is not a link to this temporary path. A missing/unusable source or browser is a failed gate: capture the reason, not offline success in its place.
-      Run: `c=$(mktemp -d); trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && npm test && npm ci --prefix tests/browser --cache "$c" --ignore-scripts --no-audit --no-fund && node --test tests/browser/offline.test.mjs && node --test tests/browser/live.test.mjs`
-      Expected: PASS; clean product tests, then offline browser failure/stale-state test, then live browser exact-pair test. Screenshot is optional and only after actual live assertions.
+      Run: `c=$(mktemp -d) || exit 1; trap 'rm -rf "$c"' EXIT; npm ci --cache "$c" --ignore-scripts --no-audit --no-fund && npm test && npm ci --prefix tests/browser --cache "$c" --ignore-scripts --no-audit --no-fund && node --test tests/browser/offline.test.mjs && node --test tests/browser/live.test.mjs && printf '%s\n' PASS`
+      Expected: PASS
+      Clean product tests precede the offline renderer gate and the separate live exact-pair test from the documented start command.
 
 - [ ] **Step 8: Commit (kernel-performed — no agent runs this).**
       Message: `test: prove browser failure semantics and the live Testnet click`
@@ -1294,7 +1394,7 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
 
 - [ ] **Step 3: Run the exact R1 + event-overlay conformance gate.**
       Run: `node -e 'const lines=require("node:fs").readFileSync("README.md","utf8").split(/\r?\n/); const stamp="<!-- readme-schema: R1-web-app v1 + event-overlay -->"; const want=["# Claim Split","## Demo","## What it does","## Quickstart","## Built at Stellar Hacks: Full Orbit","## How it works","## Tech stack","## Run locally","## How to run","## License"]; let fence=false; const got=lines.filter(l=>{if(l.startsWith(String.fromCharCode(96).repeat(3))){fence=!fence;return false;}return !fence && /^#{1,2} /.test(l);}); const ok=!fence && lines[0]===stamp && JSON.stringify(got)===JSON.stringify(want); console.log(ok?"PASS":"FAIL"); process.exitCode=ok?0:1;'`
-      Expected: PASS.
+      Expected: PASS
 
 - [ ] **Step 4: Commit (kernel-performed — no agent runs this).**
       Message: `docs: explain the Claim Split judge path`
