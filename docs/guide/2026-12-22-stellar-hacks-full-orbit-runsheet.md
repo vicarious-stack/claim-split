@@ -7,7 +7,7 @@ https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail • Deadline Dece
 Pipeline-created private [vicarious-stack/claim-split](https://github.com/vicarious-stack/claim-split). At 21:52 UTC Hub verified its vicarious-stack account, private visibility and canonical E4 main d1c92e2a23f4f51d4a49071a5b260c7880f6f521. E5 builds on that exact tip; only the Hub transports privately.
 
 ## Tollgate
-[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E5: all eight fresh stack rows and row 9 clear; actual worker row 17 responsive and row 18 degraded/nonblocking; 5/5 local product gates complete, audit outstanding. Step 2.5 awaits separate media/session checks and approvals; Step 3 external form remains blocked on identity/manual gates.
+[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E5: all eight fresh stack rows and row 9 clear; actual worker row 17 responsive and row 18 degraded/nonblocking; 5/5 local product gates complete; independent E5 audit PASS, private Hub transport pending. Step 2.5 awaits separate media/session checks and approvals; Step 3 external form remains blocked on identity/manual gates.
 
 ## Goal
 Build one original, narrow, demonstrable Stellar Testnet application in the open pool. No testnet or delivery evidence may be claimed before it exists.
@@ -19,18 +19,19 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
 - [x] 1: DONE. Independent architecture audit PASS; Hub verified exact private canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa at 21:44 UTC.
-- [ ] 2: five of five exact task commits and local gates verified; real live desktop and narrow money shot checked. Independent E5 conformance audit outstanding; private Hub transport deferred until PASS.
+- [x] 2: DONE locally. Five exact task commits, lead pre-/post-integration gates, independent browser/source checks and independent conformance PASS. See E5 terminal records below. Canonical private Hub fast-forward pending; no outward publish.
 - [ ] 2.5: pending, no script, recording, QC or release.
 - [ ] 3: preflight inventory at docs/gates/2026-12-22-gate-ledger.md; closing pending/blocked, no entry.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Independent auditor checks the complete local E5 Step 2 subject against the exact kit, canonical five tasks and real browser/source receipts. If PASS, Hub fast-forwards privately; Step 2.5 is a later episode.
+Hub alone: privately fast-forward canonical vicarious-stack/claim-split main from the verified E4 base to this audited E5 parcel, verify remote SHA and unchanged PRIVATE visibility. A separate Step 2.5 episode may then recheck its own browser/media/asset conditions; do not claim or release a demo now.
 
 ## Open blockers
 No DoraHacks identity; owner license decision, full reachable-history/content clearance and evidence/eligibility review block publication or external form actions. [Single gate ledger](../gates/2026-12-22-gate-ledger.md). Row 18 effective settings are unverified but do not block the build.
 
 ## Decisions
+- E5 independent step audit PASS; no inference beyond the scopes in the auditor’s receipt. Local output is ready for normal private Hub fast-forward only; no public/license/identity gate is cleared.
 - E5 independent R1 was DEVIATIONS, not PASS: five original green gates were genuine, but the recorded scope/diff sequence did not prove kit-ordered final acceptance. Replay original patches individually (gate → complete scope → substantive diff review → local am → compare exact title/tree). No main history rewrite and no backdating. R1 also required explicit stage checkmarks, concrete artifacts and conditional line citations. Both addressed below; fresh re-audit required.
 - E5 guide baton: the app independently succeeded on the actual local desktop and narrow teaching workflow. Unavailable states are tested with labeled local injections only. Close no external gate, do not treat the original design-time submission draft as a sent entry, do not replace the immutable architecture manifest’s initial pending tags: exact task commits and checked gates are the Step 2 completion source (doctrine §3.2). Private E5 bundle and verified Hub transport precede any new episode.
 - E5 before browser-heavy dispatch: row 17 rechecked by a separate worker, actual cloud browser inventory responded; receipt row17.txt SHA-256 52701ed28bf4a516d73bc3a9f0833d209b9b8ba069b21be27b0310dcdeeedb1d. No site contents read or navigation. Distinct from the required real application check.
@@ -64,6 +65,7 @@ DoraHacks final submission is manual if and when a public, verified build exists
 | E5: claim-split:5 · Document the judge run path using locked schema R1 | 2026-12-22T22:04:14Z | 2026-12-22T22:05:06Z | Scoped single-task commit 78bd374b87; pre-integration and canonical gates passed. Red: schema exit 1 on bootstrap; green: exact ordered R1+event-overlay headings and stamp. Explicit license, source, localhost, non-submission and post-build-media boundaries preserved. No retry. |
 | E5: distinct live source, post-build independent browser and clean subject | public GETs 2026-12-22T21:55:21.619160+00:00; desktop/narrow click 2026-12-22T22:05:20.817Z | 2026-12-22T22:05:27.931Z | Fixed two records vs separate wrong-parent teaching control. Desktop/narrow browser actually observed all expected outcomes and exact source links, no public release, staging or real-world inference. |
 | E5: independent R1 audit and complete serial corrective replay | R1 22:05:29–22:08:38; replay 2026-12-22T22:09:01Z | 2026-12-22T22:11:21Z | R1 process deviations D1/D2. All five original-base gates rerun before scope/review/local am and verified tree equality, stage authorities corrected. No new product feature or rewritten main; independent R2 requested 2026-12-22T22:11:21Z. |
+| E5: independent complete Step 2 audit + private transport kit | Audit requested at preceding E5 terminal entry | 2026-12-22T22:14:52Z | Independent auditor PASS on 05df31512124b; final status acknowledgment and bundle verification only. |
 | First episode/boot | 19:54:35 | 19:55:40 | Verified exact kit, isolated repo, all 17 pack files, ledger snapshot, G1/G2 evidence and local capabilities. No idea selection. |
 | Contract/tollgate/runsheet and handoff | 19:55:40 | 19:56:23 | Local bundle requests first Hub create/push; no worker or paid resource used. |
 | Serialized idea-slot wait | 19:54:35 | 20:24:35 | Maximum wait elapsed by doctrine. Cursor Clinic included before start; no clock pause. |
@@ -383,3 +385,7 @@ Local replay 705dd3c86b1b3d5f62b8aca869a375ca53a08d59; original canonical 85e5aa
 Local replay 9abeef7d1f39892f1b4c9720b98b7cd780e6617f; original canonical 78bd374b87fbb04e47059ab47d6b5558538ea39a; exact matching tree 35b528e5824ec35602a05ebb717cf745c4bdec1f; exact title docs: explain the Claim Split judge path; base ec7c6869b615951dfd2d27c8a683cf1cc3e09940. Original main untouched. Receipt `reaccept-5.txt` SHA-256 `52cac16350ff5aab8454cc9439fdc9cf6883586d25498aeff9190aa05bc8d349`.
 
 D2 resolution: the E5 stage list above now ticks every original heading and includes its actual artifact or the numbered kit authority for conditional N/A. Fresh independent re-audit requested 2026-12-22T22:11:21Z. Primary candidate main history remains unchanged; this remedial commit contains runsheet documentation only.
+
+### E5 independent Step 2 audit and private handoff
+
+Signed independent reviewer verdict: **PASS 2** on materialized audit subject `05df31512124b2c105aebaaa4662c82f3a46f1a5`. Receipt `audit-r2.md` SHA-256 `3b6fc2e839764e5f465e3d42c250bfc9c80989b871d96c10c33251d7b6805d3c`. R1’s acceptance-order and checklist findings were repaired transparently via the five fresh original-base re-acceptances and corrected stage ledger; independence and remaining limitations are recorded in the signed R2 receipt. Local gate proofs and desktop/narrow receipts stand; the only final edits after this subject are verdict/status in the runsheet and tollgate. No automatic public release, licensing claim or submission. The next real proof, if pursued, is independent Step 2.5 pre-record recheck under the separate episode.
