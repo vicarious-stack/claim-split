@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #132c2a;
+  background: #f5f3ea;
+  line-height: 1.5;
+}
+body { margin: 0; }
+main { width: min(71rem, 100% - 2rem); margin: 0 auto; padding-block: clamp(2rem, 8vh, 5rem) 2rem; }
+h1 { font-family: Georgia, serif; font-size: clamp(3rem, 9vw, 6rem); line-height: .96; margin: .8rem 0; }
+.badge, .index { font-size: .8rem; font-weight: 800; letter-spacing: .08em; }
+.badge { background: #dbe8dd; border-radius: .3rem; padding: .35rem .65rem; display: inline-block; margin: 0; }
+.intro { font-size: clamp(1rem, 2.5vw, 1.3rem); max-width: 37rem; }
+.instruction { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-block: 1.6rem; }
+.receipt { display: flex; align-items: center; gap: .65rem; padding: .6rem .85rem; background: #fffefa; border: 1px dashed #768780; }
+.seal { display: grid; place-items: center; background: #265b3e; color: white; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
+.action { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+button { font: inherit; font-weight: 700; color: white; background: #153f38; border: 2px solid #153f38; padding: .7rem 1rem; border-radius: .4rem; cursor: pointer; }
+button[aria-disabled="true"] { cursor: progress; background: #465f59; }
+:focus-visible { outline: 3px solid #92400e; outline-offset: 4px; }
+#notice { margin: 0; }
+.claims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+article, #details { background: #fffefa; border: 1px solid #89948b; border-radius: .5rem; padding: 1rem; }
+h2 { font-family: Georgia, serif; font-size: 1.25rem; line-height: 1.25; }
+.index, .reason { color: #354843; }
+.status { font-weight: 800; }
+.status[data-tone="match"] { color: #225734; }
+.status[data-tone="conflict"] { color: #9a391f; }
+a { color: #174b62; font-weight: 650; text-underline-offset: .16em; }
+#details { margin-top: 1rem; overflow-wrap: anywhere; }
+#details p { margin-block: .4rem; }
+footer { font-size: .84rem; margin-top: 1.2rem; }
+[hidden] { display: none; }
+@media (max-width: 44rem) { .claims { grid-template-columns: 1fr; } }
