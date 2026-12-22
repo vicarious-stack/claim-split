@@ -18,11 +18,11 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 ## Step status
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
-- 1: locally assembled; independent conformance and Hub fast-forward receipt required before Step 2. Steps 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
+- 1: independent local conformance AUDIT PASS on the repaired whole baton. NEEDS-GH: Hub fast-forward and exact remote verification remain required before Step 2. Steps 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Complete independent Step 1 conformance audit, then Hub fast-forwards the private canonical main. Only after exact remote tip verification: Step 2 boot, stack reprobe and gate-concierge preflight, then five planned tasks. Do not start product work from this local architecture checkpoint.
+Hub fast-forwards the private canonical main and verifies identity, visibility and the exact final SHA. Only after exact remote tip verification: Step 2 boot, stack reprobe and gate-concierge preflight, then five planned tasks. Do not start product work from this local architecture checkpoint.
 
 ## Open blockers
 No active DoraHacks account identity at Hub. Native cloud desktop/wallet increments unverified; headless browser-only path possible. No hard row for idea boot is failing.
@@ -192,3 +192,5 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 - spec-approval.md: f9c02ba249a93c071f9b36cdd31ee139f20ad7ee67b5976622d7378c36424587
 - plan-approval.md: 8db856b4e69a8088f2726bdb7c14a9a1f1820abdec8ae7a412d3ca4a8873e982
 - six-checks-final.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
+
+21:43 UTC: fresh independent §0g Step 1 local conformance re-audit **PASS** on exact parent `37626f7adb1e033895644d762e58ad5c42df08f0`; signed receipt SHA-256 `fba10fcd68635a6072fdb55e62a67daf746e5b4d6f680235904e6418b5fcbe06`. Auditor independently reran the six manifest checks, verified the declared interfaces against the task bodies, independently verified read-only clean-boot tools, and checked the four ordered repair groups and final explicit budget header against the actual kit and guide list. No application results or outward action. This audit-receipt/status update is the only post-audit change. Hub must fast-forward its existing private canonical main and verify exact SHA before the preflight/task episode. Episode 3 local work, approximately 20:54–21:43 UTC.
