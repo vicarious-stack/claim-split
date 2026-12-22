@@ -179,7 +179,16 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 
 **Current signed receipts (SHA-256):**
 - step1-conformance-round1.md: 40d1106c45b96b08fbacf5ac64d7401cff01a6e9d85697c24327d597bf156c95
-- spec-approval.md: 316530d623129020eba0676d428528752e626bfaabc924ac26ed4c2e3c4d4220
-- plan-approval.md: e417a912b097400b1a27c39b3400f616cbbe405120dd57dd7bea8b9718d91217
+- spec-approval-conformance1.md: 316530d623129020eba0676d428528752e626bfaabc924ac26ed4c2e3c4d4220
+- plan-approval-conformance1.md: e417a912b097400b1a27c39b3400f616cbbe405120dd57dd7bea8b9718d91217
 - clean-boot-tools-proof.txt: d9f0f95216ccc716549d8db6b336fcc8f14d91acdb9297d9c580c64bd31403f4
 - six-checks-after-repair.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
+
+### Conformance repair round 2 · budget header
+
+- 21:33–21:37 UTC: a fresh whole-step reviewer closed all four Round 1 findings and independently reran the six mechanical checks and every exact clean-boot probe. Its sole additional DEVIATION was the locked $0/free-tier constraint in the body but not separately stated in the spec header as required by `references/campaign-contract.md:105–110`. No push or product work.
+- 21:37–21:39 UTC: original architect added one locked budget line to the spec header. Removing that line reproduces the previous approved spec byte-for-byte. Independent written-spec reapproval on `c5ba5b17b5d27f009fe91dbc60410c0013e5cca6`, then independent plan approval bound to that spec and unchanged plan `c8c559e6abb9a83671f5dd92776e60535726da5b`. No scope, interface, test, plan, manifest, tools or draft changed; all six checks rerun green. Local full conformance re-audit still required on the new exact baton; private remote remains at the Hub-controlled transport gate.
+- step1-conformance-round2.md: 2144d96e4af54098a11d0788eed53a918135981cb65422732c5cacf4cdf7372d
+- spec-approval.md: f9c02ba249a93c071f9b36cdd31ee139f20ad7ee67b5976622d7378c36424587
+- plan-approval.md: 8db856b4e69a8088f2726bdb7c14a9a1f1820abdec8ae7a412d3ca4a8873e982
+- six-checks-final.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
