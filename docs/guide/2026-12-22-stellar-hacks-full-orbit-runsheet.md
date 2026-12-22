@@ -18,11 +18,11 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 ## Step status
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
-- 1: started from the verified brief. Steps 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
+- 1: locally assembled; independent conformance and Hub fast-forward receipt required before Step 2. Steps 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Complete Step 1 with approved design, written spec, reviewed plans, six validated manifest checks, submission draft and stack requirements; no build before verified canonical handoff.
+Complete independent Step 1 conformance audit, then Hub fast-forwards the private canonical main. Only after exact remote tip verification: Step 2 boot, stack reprobe and gate-concierge preflight, then five planned tasks. Do not start product work from this local architecture checkpoint.
 
 ## Open blockers
 No active DoraHacks account identity at Hub. Native cloud desktop/wallet increments unverified; headless browser-only path possible. No hard row for idea boot is failing.
@@ -129,12 +129,40 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 - 6fce2aa83c63715697e9dd86050c820716100b91efbd9f12bab8477ecc060256  references/vendor/superpowers/writing-plans/plan-document-reviewer-prompt.md
 - 33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
 
+- 12cb5ed58aef41b8da6fbb505547c71ca3f5658c83b66ca6e556c936308b3189  references/vendor/superpowers/brainstorming/spec-document-reviewer-prompt.md
+
 ### Ordered architect stages
 - [x] Stage 1 — Ingest: approved brief, project pack including verbatim requirements and source observations reviewed against the 20:53 hub receipt.
-- [ ] Stage 2 — Brainstorm into a spec
-- [ ] Stage 3 — Decompose into plans
-- [ ] Stage 4 — Review and hand off
+- [x] Stage 2 — Brainstorm into a spec: five-section design APPROVE and separate written-spec APPROVE; `docs/superpowers/specs/2026-12-22-claim-split-design.md`.
+- [x] Stage 3 — Decompose into plans: five test-first tasks, one subsystem; `docs/superpowers/plans/2026-12-22-claim-split.md`.
+- [x] Stage 4 — Review and hand off (local): independent §4 plan approval after one repair; `docs/superpowers/manifest.json`, `docs/gates/submission-draft.md`, and stack rows in `docs/tollgate/2026-12-22-tollgate.md`. Hub push verification remains outstanding, not performed locally.
 
 ### Step 1 timing (UTC)
 - 20:52–20:53: prior completed local idea handoff awaited fast-forward plus private canonical rename; verified by Hub at 20:53.
 - 20:54–20:55: fresh isolated boot; exact kit/brief/pack/canonical head and local capabilities confirmed. Independent producer started design; no implementation.
+
+- 20:55–21:00: separate producer prepared five design sections and compared three approaches; independently observed fixed two-record Testnet pair and same-type negative. A fresh approver approved the five sections. No application or verified competition result.
+- 21:00–21:05: wrote the specification only after design approval. A different reviewer approved its sole blob, including its typed failures, segregated teaching data, browser proof requirements and event limitations.
+- 21:05–21:12: original architect prepared the five-task plan and separately locked build and browser tools. Isolated plan-only patch replay and static checks passed.
+- 21:12–21:20: independent task-contract §4 review identified four defects: expected gate output mismatch, count categorization, coupled alternate test cases, and no test of the documented startup. One plan-only repair and independent re-review closed all four; no manifest was produced before plan approval.
+- 21:20–21:22: mechanical projection of the approved plan, prepared the public-fields draft, filled tollgate Stack requirements, and verified the committed artifacts against the kit. Local source, packaging and tooling observations are not a built money shot.
+
+### Step 1 decisions and verified baton
+
+- Which activity? One fixed, fictional student exhibit caption, one loopback click, two exact public read-only Testnet records. Returned transaction status, linked non-payment operation type and unsupported physical-world statement keep separate meanings. Approved source: contract, brief, independently approved presentation and spec. No third-party runtime dependency, wallet, signing or new chain writes.
+- The real source pair returned HTTP 200 in parallel in 2.950s in a pre-build probe; the same-type wrong-parent record is negative-only. No application timing, test result, recorded video, event qualification or authorship of these records is inferred. The correct operation ID exceeds JS's safe integer limit and must remain a string. A broken upstream makes both checkable verdicts unavailable; the physical-world clause remains outside scope.
+- Why two browser/test routes? Inject failure only in a test process, never through a user-configurable mode. The real browser gate starts the owned documented npm command, then clicks the ordinary page and requires an actual current pair. A separate lead inert-Chromium control verified the test tool only. In the application gate an unavailable Testnet observation does not count as a pass.
+- ADAPTER-GAP: Linux has no PowerShell; the approved portable Node README conformance command preserves the kit's UTF-8, literal case-sensitive stamp and heading order and fenced-comment exclusion. R1 web-app v1 plus event overlay “How to run” matches the clickable product and resource pack. No system-browser/CDN fallback was assumed: exact test-only Linux browser packages were verified in isolation; end-user product startup remains independent of that browser package.
+- No account/sign-in, provider registration, funding, signing, external deployment or public action belongs in the five task bodies. All human_gate flags false; evidence and HTTP boundary tasks explicitly top. Manual release checks are not autonomously executable build tasks. No owner has granted new licensing terms: baseline has no License file. Require owner licensing decision and separate public-content review of reachable commit history, which includes project inventory, before any public flip. Do not publish private source materials by making a private history public. The public event rules prohibit fake or borrowed evidence. These fixed records are transparently attributed teaching inputs only; do not submit them as entrant-created proof or assert the organizer accepts them.
+- The capture of published event requirements identifies public source, runnable Stellar functionality and README instructions; a video is optional to the event and requested by this campaign. The private editor was not inspected and the account remains logged out. No applicant identity, eligibility, entry or acceptance is inferred. Submission or actual license selection stays manual.
+- Independent Stage 4 quality review was before manifest generation. A separate independent conformance reviewer checks this final whole baton, not the product. Only the Hub may fast-forward/verify the private canonical ref. No credentials or fund operations involved.
+
+**Baton check:** clean parse/acyclic 5-task DAG; every requirement matches a direct dependency; all plan gates/expected literals/paths/effort/tier/commits match the manifest; all five efforts canonical; zero deploy/key/fund tasks; sensitive work pinned top. See the dated spec and plan, the manifest, submission draft and stack requirements. No product code or product gate was executed in Step 1.
+
+**Signed external receipts (SHA-256):**
+- design-presentation.md: e9146242e39bc77b616b842f4efab69ee2ff866550bdba13f0f696dbb4787809
+- design-approval.md: ae14dc051abecaf6871a166bf2f136cc9da5d08de37448006879f4d423efd295
+- spec-approval.md: 20a4799fb22369af9fbd9a05bf017ce6cfebb6867ea48c08ef427255592684d4
+- plan-review-round1.md: d83c52803032d3095a7b915ec836ced1b34da796ab76f7b74cc306aaf46ca69c
+- plan-approval.md: 8e6639fda88ebecdde9ad31142819f59def9f8562fadfb727c4c0bbe44ea1423
+- six-checks.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
