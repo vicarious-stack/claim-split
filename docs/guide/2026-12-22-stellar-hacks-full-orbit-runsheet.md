@@ -51,6 +51,7 @@ DoraHacks final submission is manual if and when a public, verified build exists
 |---|---|---|---|
 | E4: canonical parcel and session cards | 21:44 UTC Hub handoff; isolated initial clone 21:45:12 | 21:46:26 | All eight exact stack rows plus 9 passed. Separate nested 17/18 receipt at 21:46:16; stored harmless sentinel removed. No product gate. |
 | E4: exact prompt verification, inventory, classification, ledger | 21:46:26 | 21:47:27 | Two separate kickoffs prepared from original templates; 13 rows, no applicable day-one gate or external action. |
+| E4: independent preflight audit and transport handoff | 21:49 UTC | 21:51:32 | Fresh auditor checked the local episode subject and all applicable gates; full signed receipt below. No product gate or private remote push by lead. |
 | First episode/boot | 19:54:35 | 19:55:40 | Verified exact kit, isolated repo, all 17 pack files, ledger snapshot, G1/G2 evidence and local capabilities. No idea selection. |
 | Contract/tollgate/runsheet and handoff | 19:55:40 | 19:56:23 | Local bundle requests first Hub create/push; no worker or paid resource used. |
 | Serialized idea-slot wait | 19:54:35 | 20:24:35 | Maximum wait elapsed by doctrine. Cursor Clinic included before start; no clock pause. |
@@ -260,3 +261,5 @@ Immutable kit ZIP SHA-256: 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb
 - project-read-receipts.sha256: a9444514c0d1ed02160e559d49dff93588d66d5c97698f6876d86b0a49a5663f
 
 Both self-contained kickoff bodies preserve every fixed template literal; only the four bracket slots were populated, after the bounded contract prefix. The generic signup boilerplate does not authorize signup. No external form or credential use.
+
+**E4 independent preflight verdict** (21:51:32 UTC): PASS on exact local audit subject 890ebcc540d25bdc2610f60c20d9d2853277802f. Signed external receipt preflight-audit.md SHA-256 e21af787ce3b9598420a080a39fd473eefbe4168b612197f6b08519771b43a96. This final runsheet acknowledgment is the only subsequent change. The E4 preflight portion and boot passed; the application, Step 2 green and Step 3 closing did not. Approver/owner is never replaced for license or release. NEEDS-GH 2: private Hub fast-forward and exact remote verification are still due.
