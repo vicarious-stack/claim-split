@@ -731,9 +731,9 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
 **Depends on:** Task 1, Task 2, Task 3
 **Effort:** high
 **Provides:** `node --test tests/browser/offline.test.mjs`, `node --test tests/browser/live.test.mjs`
-**Requires:** `npm run build`, `npm test`, `type CheckResult`, `createClaimServer(check?: () => Promise<CheckResult>): Server`, `GET /api/check -> CheckResult`, `URL http://127.0.0.1:4173/`
+**Requires:** `npm run build`, `npm test`, `npm start`, `type CheckResult`, `createClaimServer(check?: () => Promise<CheckResult>): Server`, `GET /api/check -> CheckResult`, `URL http://127.0.0.1:4173/`
 
-- [ ] **Step 1: Write `tests/browser/offline.test.mjs`.** Upstream `npm run build` emits the application and `npm test` builds first; `createClaimServer(check?: () => Promise<CheckResult>): Server` accepts the in-process test seam; `GET /api/check -> CheckResult` is the production route. `type CheckResult` is `{ kind: 'ready'; hash: string; id: string; successful: boolean; type: 'create_account' | 'set_options' } | { kind: 'unavailable'; reason: 'transport' | 'malformed' | 'mismatch' }`. The default product is `URL http://127.0.0.1:4173/`; these tests use unique loopback ports.
+- [ ] **Step 1: Write `tests/browser/offline.test.mjs`.** Upstream `npm run build` emits the application and `npm test` builds first; `createClaimServer(check?: () => Promise<CheckResult>): Server` accepts the in-process test seam; `GET /api/check -> CheckResult` is the production route. `type CheckResult` is `{ kind: 'ready'; hash: string; id: string; successful: boolean; type: 'create_account' | 'set_options' } | { kind: 'unavailable'; reason: 'transport' | 'malformed' | 'mismatch' }`. This offline test uses an ephemeral loopback port; the separate live test uses `npm start` and `URL http://127.0.0.1:4173/`.
       ```js
       import test from 'node:test';
       import assert from 'node:assert/strict';
@@ -823,7 +823,7 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       });
       ```
 
-- [ ] **Step 2: Write `tests/browser/live.test.mjs`.** The live case passes no injected checker, route fixture, playback or configured URL.
+- [ ] **Step 2: Write `tests/browser/live.test.mjs`.** The live case uses upstream `npm start` at the fixed `URL http://127.0.0.1:4173/` and passes no injected checker, route fixture, playback or configured URL.
       ```js
       import test from 'node:test';
       import assert from 'node:assert/strict';
@@ -1181,7 +1181,7 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
       }
       ```
 
-- [ ] **Step 6: Write `tests/browser/harness.mjs`.** The runner only allows browser loopback asset/API requests. Offline uses the injected server on an ephemeral port; live must launch its own documented npm start, wait for its successful-bind message, verify the fixed URL and kill only its process group. A pre-existing listener cannot produce that owned readiness message. Isolate browser extraction and caches, then remove them.
+- [ ] **Step 6: Write `tests/browser/harness.mjs`.** The runner only allows browser loopback asset/API requests. Offline uses the injected server on an ephemeral port; live must launch its own documented `npm start`, wait for its successful-bind message, verify the fixed URL and kill only its process group. A pre-existing listener cannot produce that owned readiness message. Isolate browser extraction and caches, then remove them.
       ```js
       import assert from 'node:assert/strict';
       import { once } from 'node:events';
@@ -1335,13 +1335,13 @@ Layout: root lock/config define strict ESM builds; `src/proof.ts` owns fixed sou
 **Depends on:** Task 1, Task 3, Task 4
 **Effort:** medium
 **Provides:** `README schema R1-web-app v1 + event-overlay`
-**Requires:** `npm start`, `npm test`, `URL http://127.0.0.1:4173/`, `node --test tests/browser/live.test.mjs`
+**Requires:** `npm start`, `npm test`, `URL http://127.0.0.1:4173/`, `node --test tests/browser/offline.test.mjs`, `node --test tests/browser/live.test.mjs`
 
 - [ ] **Step 1: Check schema red against the bootstrap README.** Use the Node check below as an exact adapter for the kit's UTF-8, case-sensitive stamp, ordered heading and fence checks; the one-line command has a nonzero failure exit. Portability rationale: no PowerShell assumed.
       Run: `node -e 'const lines=require("node:fs").readFileSync("README.md","utf8").split(/\r?\n/); const stamp="<!-- readme-schema: R1-web-app v1 + event-overlay -->"; const want=["# Claim Split","## Demo","## What it does","## Quickstart","## Built at Stellar Hacks: Full Orbit","## How it works","## Tech stack","## Run locally","## How to run","## License"]; let fence=false; const got=lines.filter(l=>{if(l.startsWith(String.fromCharCode(96).repeat(3))){fence=!fence;return false;}return !fence && /^#{1,2} /.test(l);}); const ok=!fence && lines[0]===stamp && JSON.stringify(got)===JSON.stringify(want); console.log(ok?"PASS":"FAIL"); process.exitCode=ok?0:1;'`
       Expected: FAIL; the bootstrap README does not satisfy the R1 stamp and headings.
 
-- [ ] **Step 2: Replace `README.md` with exact R1-web-app v1 content.** Resolved heading order: `# Claim Split`, `## Demo`, `## What it does`, `## Quickstart`, `## Built at Stellar Hacks: Full Orbit`, `## How it works`, `## Tech stack`, `## Run locally`, `## How to run`, `## License`. The event overlay heading is exactly “How to run” from Details requirement 3 in committed `event.md`. No on-chain contract addresses or hosted live URL exist for this tool. The optional Roadmap is omitted. The two explicit post-build outputs are named asset markers only. The upstream runnable commands are `npm start`, `npm test` and optional `node --test tests/browser/live.test.mjs`; local startup exports `URL http://127.0.0.1:4173/`.
+- [ ] **Step 2: Replace `README.md` with exact R1-web-app v1 content.** Resolved heading order: `# Claim Split`, `## Demo`, `## What it does`, `## Quickstart`, `## Built at Stellar Hacks: Full Orbit`, `## How it works`, `## Tech stack`, `## Run locally`, `## How to run`, `## License`. The event overlay heading is exactly “How to run” from Details requirement 3 in committed `event.md`. No on-chain contract addresses or hosted live URL exist for this tool. The optional Roadmap is omitted. The two explicit post-build outputs are named asset markers only. The upstream runnable commands are `npm start`, `npm test` and the optional QA commands `node --test tests/browser/offline.test.mjs` and `node --test tests/browser/live.test.mjs`; local startup exports `URL http://127.0.0.1:4173/`.
       ````markdown
       <!-- readme-schema: R1-web-app v1 + event-overlay -->
       # Claim Split
