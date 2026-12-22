@@ -7,7 +7,7 @@ https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail • Deadline Dece
 Pipeline-created private [vicarious-stack/claim-split](https://github.com/vicarious-stack/claim-split). At 21:44 UTC Hub verified its vicarious-stack account, private visibility and canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa, after a normal fast-forward. This is the E4 architecture baseline.
 
 ## Tollgate
-[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E4: all eight stack rows and row 9 clear, row 18 degraded/nonblocking, 0/5 product tasks. Step 2.5 awaits green product/recorder checks; 3 external form blocked on identity/manual gates.
+[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E5: all eight fresh stack rows and row 9 clear, actual row 18 degraded/nonblocking; see current E5 execution log. Step 2.5 awaits green product/recorder checks; 3 external form blocked on identity/manual gates.
 
 ## Goal
 Build one original, narrow, demonstrable Stellar Testnet application in the open pool. No testnet or delivery evidence may be claimed before it exists.
@@ -19,18 +19,19 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
 - [x] 1: DONE. Independent architecture audit PASS; Hub verified exact private canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa at 21:44 UTC.
-- [ ] 2: in progress, five reviewed tasks; E4 boot and preflight inventory only (0/5).
+- [ ] 2: in progress, five reviewed tasks; verified E4 private preflight is complete. E5 execution count: 0/5.
 - [ ] 2.5: pending, no script, recording, QC or release.
 - [ ] 3: preflight inventory at docs/gates/2026-12-22-gate-ledger.md; closing pending/blocked, no entry.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Hub normally fast-forwards the preflight bundle into the same **private** main and verifies the exact SHA and repo visibility. Only then, a fresh Step 2 lead runs its session card and dispatches dependency-ready claim-split:1. No application implementation before this transport.
+E4 is pushed privately; run the five sequential task gates and an independent episode audit before new Hub transport.
 
 ## Open blockers
-Local preflight ledger requires private Hub transport before product workers. No DoraHacks identity; owner license decision, full reachable-history/content clearance and evidence/eligibility review block publication or external form actions. [Single gate ledger](../gates/2026-12-22-gate-ledger.md). Row 18 effective settings are unverified but do not block the build.
+No DoraHacks identity; owner license decision, full reachable-history/content clearance and evidence/eligibility review block publication or external form actions. [Single gate ledger](../gates/2026-12-22-gate-ledger.md). Row 18 effective settings are unverified but do not block the build.
 
 ## Decisions
+- E5: Hub shows preflight is canonical at d1c92e2a (private). All five tasks are read-only/localhost; manual gates stay outside the build. Serialized DAG; local transport commits under §16 are reviewed in a disposable clone before canonical integration. All actual launches request campaign gpt-6.2-astra/xhigh; no verified effective ID/effort.
 - E4: verified exact private architecture Hub receipt against the clean isolated clone. Which Day-1 gates run? None: contract/brief/spec and actual five bodies declare pure unauthenticated Testnet reads, with no keys, payments, accounts, signing or external deployment. Build and demo phases must recheck the exact public records, not represent a source alone as proof of a working app.
 - E4 ADAPTER-GAP: cloud browser responds for lead and nested probe, native desktop not granted. Field 16 requests gpt-6.2-astra/xhigh even for the harmless probe; no effective attestation, use degraded/inherit explanation in Routing. No global config touched. Locked contract fields 11–13 override the literal generic signup line in the kit kickoff; the populated access field and contract prefix explicitly withhold any such authority.
 - REUSE full per LEAD DOCTRINE §10: intact event pack copied, tested byte-for-byte, with event identity and date verified against Hub G1.
@@ -52,6 +53,7 @@ DoraHacks final submission is manual if and when a public, verified build exists
 | E4: canonical parcel and session cards | 21:44 UTC Hub handoff; isolated initial clone 21:45:12 | 21:46:26 | All eight exact stack rows plus 9 passed. Separate nested 17/18 receipt at 21:46:16; stored harmless sentinel removed. No product gate. |
 | E4: exact prompt verification, inventory, classification, ledger | 21:46:26 | 21:47:27 | Two separate kickoffs prepared from original templates; 13 rows, no applicable day-one gate or external action. |
 | E4: independent preflight audit and transport handoff | 21:49 UTC | 21:51:32 | Fresh auditor checked the local episode subject and all applicable gates; full signed receipt below. No product gate or private remote push by lead. |
+| E5: isolated clone, tool probes, route and baton | 21:53 UTC | 21:54:44 | Exact bundle/kit verified; eight probes + row 9 pass; fresh nested model/effort unavailable. Six manifest checks pass. |
 | First episode/boot | 19:54:35 | 19:55:40 | Verified exact kit, isolated repo, all 17 pack files, ledger snapshot, G1/G2 evidence and local capabilities. No idea selection. |
 | Contract/tollgate/runsheet and handoff | 19:55:40 | 19:56:23 | Local bundle requests first Hub create/push; no worker or paid resource used. |
 | Serialized idea-slot wait | 19:54:35 | 20:24:35 | Maximum wait elapsed by doctrine. Cursor Clinic included before start; no clock pause. |
@@ -263,3 +265,43 @@ Immutable kit ZIP SHA-256: 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb
 Both self-contained kickoff bodies preserve every fixed template literal; only the four bracket slots were populated, after the bounded contract prefix. The generic signup boilerplate does not authorize signup. No external form or credential use.
 
 **E4 independent preflight verdict** (21:51:32 UTC): PASS on exact local audit subject 890ebcc540d25bdc2610f60c20d9d2853277802f. Signed external receipt preflight-audit.md SHA-256 e21af787ce3b9598420a080a39fd473eefbe4168b612197f6b08519771b43a96. This final runsheet acknowledgment is the only subsequent change. The E4 preflight portion and boot passed; the application, Step 2 green and Step 3 closing did not. Approver/owner is never replaced for license or release. NEEDS-GH 2: private Hub fast-forward and exact remote verification are still due.
+
+## Step 2 E5 · orchestrator on canonical preflight
+
+Verified E4 main d1c92e2a23f4f51d4a49071a5b260c7880f6f521, bundle SHA-256 ce0be5fa40a57921d67615e62e246ef266ebe3911e43b1d486c0b7711153a253, and immutable kit SHA-256 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8. Exact orchestrator kickoff from E4 (unchanged) SHA-256 781d51017ca7c0ee180c42375058724d38d4c173333a56d52b700bb7675a200e. Lead exact resolved ID/effort unavailable; requested campaign pin. Internal announcement: “I'm using the orchestrator skill to build this plan — I'll dispatch a subagent per task, prove each gate, and commit.”
+
+E5 read receipts, re-read from the verified kit:
+
+```text
+b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
+56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a  references/roles.md
+5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521  references/conventions.md
+3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d  references/repo-bootstrap.md
+b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad  references/campaign-contract.md
+fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21  references/tollgate.md
+5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0  guide/SKILL.md
+257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022  autopilot/SKILL.md
+33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
+ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc  prompts/INVOKE_ORCHESTRATOR.md
+79329473572911321a792738c24549657e6131ccbc38c649288c99572dc21b53  gate-concierge/SKILL.md
+f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE_GATE_CONCIERGE.md
+182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c  references/model-routing.md
+7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91  references/task-contract.md
+2d6b2e55134a9c8dd7a0c06597831635afdf1e7fb9930e3da9930e8d7121c090  references/faucets/README.md
+afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
+cb45abb37fa81e9b1cab0ef3ab84f5d4a1061a498d1e2916f6160d594497c4f6  mastermind/SKILL.md
+2e659e3f400b082d2710186728d1c0f44270bc0c06e2f1ed3f2d4803ca9bd01d  executor/SKILL.md
+4555d66c3100434ed68ae042ecce8c074973185ad5654fe4b9a8327eaaf9f6f1  demo-studio/SKILL.md
+144f3068a8b63ac4981688efad7ee77d6f10d2288da5bb0446f21c92a001679c  prompts/INVOKE_DEMO_STUDIO.md
+```
+
+Ordered orchestrator headings and dispositions:
+- ## What this is — see subsequent task, decision and terminal receipts.
+- ## Boot (before any task) — boot proven (private canonical, manifest, eight tool probes, row 9 and independent row 18 receipt). 
+- ## The build loop — see subsequent task, decision and terminal receipts.
+- ## When a task fails (you are the mastermind now) — see subsequent task, decision and terminal receipts.
+- ## Mid-build regeneration — see subsequent task, decision and terminal receipts.
+- ## When the build is green (the hand-off you owe the user) — see subsequent task, decision and terminal receipts.
+- ## Parallelism (optional) — see subsequent task, decision and terminal receipts.
+- ## What you do NOT need in this mode — see subsequent task, decision and terminal receipts.
+- ## Boundaries — see subsequent task, decision and terminal receipts.
