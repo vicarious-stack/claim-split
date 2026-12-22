@@ -19,7 +19,7 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
 - [x] 1: DONE. Independent architecture audit PASS; Hub verified exact private canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa at 21:44 UTC.
-- [ ] 2: in progress, five reviewed tasks; verified E4 private preflight is complete. E5 execution count: 0/5.
+- [ ] 2: in progress, five reviewed tasks; verified E4 private preflight is complete. E5 execution count: 1/5.
 - [ ] 2.5: pending, no script, recording, QC or release.
 - [ ] 3: preflight inventory at docs/gates/2026-12-22-gate-ledger.md; closing pending/blocked, no entry.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
@@ -54,6 +54,7 @@ DoraHacks final submission is manual if and when a public, verified build exists
 | E4: exact prompt verification, inventory, classification, ledger | 21:46:26 | 21:47:27 | Two separate kickoffs prepared from original templates; 13 rows, no applicable day-one gate or external action. |
 | E4: independent preflight audit and transport handoff | 21:49 UTC | 21:51:32 | Fresh auditor checked the local episode subject and all applicable gates; full signed receipt below. No product gate or private remote push by lead. |
 | E5: isolated clone, tool probes, route and baton | 21:53 UTC | 21:54:44 | Exact bundle/kit verified; eight probes + row 9 pass; fresh nested model/effort unavailable. Six manifest checks pass. |
+| E5: claim-split:1 · Pin the compile and clean install foundation | 2026-12-22T21:55:05Z | 2026-12-22T21:56:07Z | Scoped single-task commit 1f2c0014d6; pre-integration and canonical gates passed. Red: ENOENT package.json. One clean-install strict ESM/config test passed; no compiler or app claim until later tasks. No retry. |
 | First episode/boot | 19:54:35 | 19:55:40 | Verified exact kit, isolated repo, all 17 pack files, ledger snapshot, G1/G2 evidence and local capabilities. No idea selection. |
 | Contract/tollgate/runsheet and handoff | 19:55:40 | 19:56:23 | Local bundle requests first Hub create/push; no worker or paid resource used. |
 | Serialized idea-slot wait | 19:54:35 | 20:24:35 | Maximum wait elapsed by doctrine. Cursor Clinic included before start; no clock pause. |
@@ -305,3 +306,9 @@ Ordered orchestrator headings and dispositions:
 - ## Parallelism (optional) — see subsequent task, decision and terminal receipts.
 - ## What you do NOT need in this mode — see subsequent task, decision and terminal receipts.
 - ## Boundaries — see subsequent task, decision and terminal receipts.
+
+### E5 task 1 · Pin the compile and clean install foundation
+
+Request: standard/low in plan; campaign dispatched gpt-6.2-astra/xhigh, effective ID and effort unverified. Non-gated by exact flags and content. All dependencies committed before dispatch. Payload task1-prompt.txt SHA-256 e494e9cd17792c409ac8ec652ba8fe40febd2439f0d8953bb8989d1c07f1f9fe; §16 + unchanged §3, inline conventions, verbatim block, upstream signature(s). Independent worker transport patch SHA-256 13d00006265e40344c63046c177ddda3f3995d7dfc5900e2eed6a8fc10816a75.
+
+Expected TDD red confirmed (848b36907413d8b78779ab5a73c76e0f27e67faf1ac2733dce08ade565e26ec3); worker gate green (4f000935fdeb0335172d67db3acbe80edb680cd3df49db09cee52ac3a53f84ac). Lead locally staged and compared every declared path, read full diff, then ran exact gate on staged candidate before canonical integration (a52f370d3843d04310ed34cba3424cf35e4cdd8a586250133200e5b055ce686b); applied via git am --3way, exact files/bytes and commit message, re-ran exact gate (3a57c64a2a03ea137958655a4b9ca31c41548e3152f3c710c99f0c1b536a689e). No product secret/fixture in live path. Commit `1f2c0014d65a433d63cea75b831971812aba090a` — `build: pin the Claim Split toolchain`. Red: ENOENT package.json. One clean-install strict ESM/config test passed; no compiler or app claim until later tasks. No retry.
