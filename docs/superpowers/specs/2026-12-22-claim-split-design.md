@@ -7,6 +7,14 @@
 **Design approval:** Independently approved design presentation SHA-256 `e9146242e39bc77b616b842f4efab69ee2ff866550bdba13f0f696dbb4787809`. This written spec requires separate campaign approval before planning.
 **Inputs:** [Locked campaign contract](../../autopilot/2026-12-22-campaign-contract.md), [approved Claim Split brief](../../idea-forge/2026-12-22-claim-split-brief.md), [event resource pack](../../resources/2026-12-16-stellar-hacks-full-orbit/event.md), [DoraHacks Details](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail).
 
+### Kickoff constraints (verbatim)
+
+```text
+CONSTRAINTS: Stellar Testnet only, public read-only Horizon, TypeScript and Node at least 22.12; Stellar JavaScript SDK 17.4.0 if used, pin and verify in spec, hard deadline
+2026-12-29T20:00:00Z, team =
+solo + AI. Target track(s): single open pool, non-financial education. Must land the demo money shot. Out of scope: general text parsing, new transactions, wallet/signing, financial verification, funds, mainnet, externally hosted dependencies, real-world fact inference.
+```
+
 ## Goal and boundaries
 
 A reviewer facing a persuasive-looking receipt can separate what to keep, what to correct, and what needs different evidence. The product reviews one fixed fictional teaching caption. One click reads two exact public Stellar Testnet records and completes both checkable clauses together; a third, physical assertion shows what this source cannot establish. The caption is not testimony, and these pre-existing public records are attributed teaching inputs, not transactions created by Claim Split.
@@ -67,13 +75,22 @@ Check response transport/HTTP conditions before JSON/shape, then compare typed l
 
 ## Design decisions
 
+| Question | Answer | Source |
+|---|---|---|
+| Whose decision? | A student exhibit reviewer deciding which separate label clauses to keep, correct, or verify separately. It is a fixed fictional classroom example, not testimony. | Brief Problem, Solution, Out of scope |
+| What qualifies as live? | One click must cause fresh read-only GETs to the two exact public Horizon Testnet endpoints, then display the observed fields only after the pair validates. No app cache/fixtures in the live route and no stale result after failure. | Brief Must-have 1–3 and Feasibility; Contract 3, 4, 6, 14 |
+| What is the smallest working proof? | One local browser page, three fixed clauses, two inspectable exact links, clear source-unavailable handling and clean-clone positive/negative checks. No implementation split into independent products. | Brief Demo and Must-have; Contract 4, 8 |
+| Must we submit or deploy? | No hosted dependency beyond the mandated read-only public Horizon API; no deployed app or contract claimed; do not log in or submit. All remote repo/publication operations stay Hub-only. | Kickoff constraints; Contract 2, 5, 7, 11–15 |
+| Any funds, identity, accounts, or inputs? | $0, no key, wallet, faucet, signups, transaction construction/write, mainnet or RPC. No user IDs, custom caption, QR, amounts, personal or institutional identities. | Brief Out of scope; Contract 3, 5, 12–14 |
+| Which stack? | Local Node ≥22.12, TypeScript strict ESM, built-in HTTP/fetch/test, local browser HTML/CSS; compiler/types dev-only. Stellar SDK deliberately not used: documented JSON reads need no SDK, signing stack or event CLI. | Kickoff, pack `event.md` and core, Contract 4–6; derived simplification |
+| What may we claim about originality and students? | Only the documented distinction in the approved brief: this reviews three scopes in one caption, not payment verification. No adoption, need validation, first/best, or representation that we created the referenced Testnet records. | Brief Why it wins, Out of scope; pack `prior-art.md` and Rules §5 |
+| What to do if Testnet resets or capture cannot run? | Keep the cited IDs; report unavailable rather than swapping records or using a snapshot. Recheck build and demo; if the live demo cannot be validated, do not label it live or release it as proof. | Brief Feasibility, Contract 4, 8, 14; Stellar Testnet lifecycle docs |
+
+### Additional approved decisions
+
 | Question | Answer | Authority |
 |---|---|---|
-| Which goal, track and audience are locked? | One small original Testnet project in the single open pool, with a student exhibit reviewer and non-financial education use. | Contract fields 1, 3; Brief Problem, Solution and Target track |
 | What deadlines drive the choice? | Project cutoff Dec 22 22:54:35 UTC governs work; event deadline Dec 29 20:00 UTC is distinct. | Contract 2; event pack; kickoff |
 | Which tradeoff wins? | Single local browser app plus fixed Node adapter, not a terminal/capture and not browser-direct requests. A narrow working product is more valuable than a fragile broader system. | Contract 4, 6, 13; Brief Money Shot and Feasibility; derived component choice |
-| What resources and network are allowed? | $0, unauthenticated fixed Horizon Testnet GETs, local TypeScript/Node with only build/test tooling; no funds, mainnet, wallet, account, sign, write, deploy or real-world claim. | Contract 5, 6, 12–14; kickoff; Brief Out of Scope |
-| How much does the receipt establish? | Only the cited transaction outcome and linked operation type after exact validation. A physical prize needs separate evidence. | Brief Must-have Features, Out of Scope and Feasibility |
-| What is a truthful degraded experience? | Both factual rows unavailable, scope unchanged. No source replacement or captured fallback; make that limitation visible. | Contract 4, 14; Brief Must-have Features and Feasibility |
 | Who may handle media or outward actions? | Contract’s local recording path only once approved/verified, no wallet scene; Hub alone handles remote repo/release/visibility after the required checks. The logged-out DoraHacks submission stays manual. | Contract 7–13, 15; event pack |
 | Which checks are required before claiming success? | Actual clean app plus live browser click, deterministic failure cases and fresh live evidence before recording. Effective model/effort unverified under authorized routing fallback; it does not relax the evidence bar. | Contract 4, 8, 13–16; Brief Must-have Features and Feasibility; Rules §5 |
