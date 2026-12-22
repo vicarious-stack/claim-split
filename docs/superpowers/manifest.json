@@ -152,6 +152,7 @@
       "requires": [
         "npm run build",
         "npm test",
+        "npm start",
         "type CheckResult",
         "createClaimServer(check?: () => Promise<CheckResult>): Server",
         "GET /api/check -> CheckResult",
@@ -191,6 +192,7 @@
         "npm start",
         "npm test",
         "URL http://127.0.0.1:4173/",
+        "node --test tests/browser/offline.test.mjs",
         "node --test tests/browser/live.test.mjs"
       ],
       "gate": {
