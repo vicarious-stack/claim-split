@@ -3,6 +3,7 @@
 **Date:** 2026-12-22 UTC.
 **Project:** Claim Split shows student exhibit reviewers which caption statements match a Stellar receipt, which conflict, and which the record cannot support.
 **Scope:** One local browser application, Stellar Testnet only. Single Full Orbit open pool; non-financial education. Team: solo + AI.
+**Budget (locked field 5):** $0 total; free-tier tools only; no paid API, RPC, dataset or hosting.
 **Event deadline:** 2026-12-29T20:00:00Z. **Hard campaign cutoff:** 2026-12-22T22:54:35Z.
 **Design approval:** Independently approved design presentation SHA-256 `e9146242e39bc77b616b842f4efab69ee2ff866550bdba13f0f696dbb4787809`. This written spec requires separate campaign approval before planning.
 **Inputs:** [Locked campaign contract](../../autopilot/2026-12-22-campaign-contract.md), [approved Claim Split brief](../../idea-forge/2026-12-22-claim-split-brief.md), [event resource pack](../../resources/2026-12-16-stellar-hacks-full-orbit/event.md), [DoraHacks Details](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail).
