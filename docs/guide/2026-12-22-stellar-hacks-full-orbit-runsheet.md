@@ -4,7 +4,7 @@
 https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail • Deadline December 29, 2026, 20:00 UTC (December 30 at 01:30 IST). Working product 30/100 (tiebreaker), innovation 25, market fit 25, code quality 20. Personal project cutoff December 22 at 22:54:35 UTC.
 
 ## Project repo
-Hub verified private canonical boot at vicarious-stack/stellar-hacks-full-orbit-2026-2; Hub must push the brief then rename to claim-split (collision handling and origin update are Hub-only). Credentials and machine access stay with Hub.
+Hub verified the private, renamed [claim-split](https://github.com/vicarious-stack/claim-split) repository at be1dd3f20861707db6b21b1e7f9203aad232a3f3, 20:53 UTC, after applying the approved description. Credentials and machine access stay with Hub.
 
 ## Tollgate
 [Report](../tollgate/2026-12-22-tollgate.md). Boot rows 1–4 passed via isolated checkout and verified Hub CLI. Optional native/extension features unavailable; external submission unavailable. Confirm new-session capabilities before use.
@@ -17,12 +17,12 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 
 ## Step status
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
-- 0: selected and independently approved; local conformance AUDIT PASS on exact reviewed brief, pending Hub fast-forward push/rename and verified remote main before architecture.
-- 1 / 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
+- 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
+- 1: started from the verified brief. Steps 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Hub fast-forward pushes and renames the private project to claim-split, updates description and verifies exact remote main, then Step 1 can start.
+Complete Step 1 with approved design, written spec, reviewed plans, six validated manifest checks, submission draft and stack requirements; no build before verified canonical handoff.
 
 ## Open blockers
 No active DoraHacks account identity at Hub. Native cloud desktop/wallet increments unverified; headless browser-only path possible. No hard row for idea boot is failing.
@@ -102,3 +102,39 @@ Known weaknesses: no competitive head-to-head advantage established (especially 
 Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bounded comparative axis despite an honest no-decisive-win fallback; (2) architect kickoff changed the fixed resource-pack parenthetical and used project cutoff for the event deadline. Corrected both: exact template wording/event deadline restored, project cutoff remains in dispatch, precise documented classroom task-coverage comparison on the existing Innovation axis. Independent quality re-approval received; final score and incremental novelty unchanged. Round-2 local AUDIT PASS; Hub push+rename still required. Neither H2H found a decisive win; no build/demand evidence yet. No security, custody, signing, funds, hosting or public release authorized by this step.
 
 20:52 UTC, independent §0g conformance AUDIT PASS of exact reviewed parent edf8a5c16a06df52e0dd4923a82834db28156541. Verified clean single-main ancestry, exact unchanged final brief, all frozen evidence and kit digest receipts, cold/panel and quality re-approval, corrected kickoff literals/event deadline, no claimed remote check. This log is the only post-audit change. Remote canonical ref verification by Hub is still a prerequisite.
+
+## Step 1 session card and intake
+20:54 UTC: isolated Linux checkout of verified be1dd3f2, source ZIP SHA matched before use. Session rows 1–4: git 2.56.1 and git identity exit 0; remote access stays with the Hub (computer-direct vicarious-stack verified 20:53); immutable kit SHA pinned; canonical private repo and brief verified by git bundle verify, git rev-parse, git fsck and tracked brief. No .env; git check-ignore .env passed. Browser-only app workflow under $0, no keyed actions. Requested lead routing 6.2-astra/xhigh, effective id not independently exposed. In this campaign, kit top·xhigh 6.3-astra/high proved unavailable; use documented inherit fallback for rejected top seats.
+
+### Kit read receipts for Step 1 (SHA-256)
+- b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
+- 56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a  references/roles.md
+- 5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521  references/conventions.md
+- 3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d  references/repo-bootstrap.md
+- b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad  references/campaign-contract.md
+- fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21  references/tollgate.md
+- 182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c  references/model-routing.md
+- 7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91  references/task-contract.md
+- afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
+- 421e8f05c625e96e508a6456ee6c726d7e1831623836f0eaf4471a6d52226955  references/pipeline-fallback.md
+- 5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0  guide/SKILL.md
+- 257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022  autopilot/SKILL.md
+- f9caaab61ff7701d46202233454090eee1bf535b835b1a7f86e4e55a29fb93ff  architect/SKILL.md
+- c9ac2b5cd47b17331ec7cc210cd84d046ba18d8cf184103a9b38040415b32da9  prompts/INVOKE_ARCHITECT.md
+- ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc  prompts/INVOKE_ORCHESTRATOR.md
+- f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE_GATE_CONCIERGE.md
+- 3f43d69e86427ee17b90e5c24cc5ef756443bd1f0993dd3a1354868f1a23a1cc  references/vendor/superpowers/UPSTREAM.md
+- bba47904a7f6bbee3bf8a107ebbe84e65d392be683bbb898ded736b29e415f90  references/vendor/superpowers/brainstorming/SKILL.md
+- 4fd4627d2c02367879c0307d7249270bed633317ff9be82e926a6d57bf5d331b  references/vendor/superpowers/writing-plans/SKILL.md
+- 6fce2aa83c63715697e9dd86050c820716100b91efbd9f12bab8477ecc060256  references/vendor/superpowers/writing-plans/plan-document-reviewer-prompt.md
+- 33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
+
+### Ordered architect stages
+- [x] Stage 1 — Ingest: approved brief, project pack including verbatim requirements and source observations reviewed against the 20:53 hub receipt.
+- [ ] Stage 2 — Brainstorm into a spec
+- [ ] Stage 3 — Decompose into plans
+- [ ] Stage 4 — Review and hand off
+
+### Step 1 timing (UTC)
+- 20:52–20:53: prior completed local idea handoff awaited fast-forward plus private canonical rename; verified by Hub at 20:53.
+- 20:54–20:55: fresh isolated boot; exact kit/brief/pack/canonical head and local capabilities confirmed. Independent producer started design; no implementation.
