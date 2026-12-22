@@ -135,7 +135,7 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 - [x] Stage 1 — Ingest: approved brief, project pack including verbatim requirements and source observations reviewed against the 20:53 hub receipt.
 - [x] Stage 2 — Brainstorm into a spec: five-section design APPROVE and separate written-spec APPROVE; `docs/superpowers/specs/2026-12-22-claim-split-design.md`.
 - [x] Stage 3 — Decompose into plans: five test-first tasks, one subsystem; `docs/superpowers/plans/2026-12-22-claim-split.md`.
-- [x] Stage 4 — Review and hand off (local): independent §4 plan approval after one repair; `docs/superpowers/manifest.json`, `docs/gates/submission-draft.md`, and stack rows in `docs/tollgate/2026-12-22-tollgate.md`. Hub push verification remains outstanding, not performed locally.
+- [x] Stage 4 — Review and hand off: local work only; independent §4 plan approval after one repair; `docs/superpowers/manifest.json`, `docs/gates/submission-draft.md`, and stack rows in `docs/tollgate/2026-12-22-tollgate.md`. Hub push verification remains outstanding, not performed locally.
 
 ### Step 1 timing (UTC)
 - 20:52–20:53: prior completed local idea handoff awaited fast-forward plus private canonical rename; verified by Hub at 20:53.
@@ -148,6 +148,8 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 - 21:20–21:22: mechanical projection of the approved plan, prepared the public-fields draft, filled tollgate Stack requirements, and verified the committed artifacts against the kit. Local source, packaging and tooling observations are not a built money shot.
 
 ### Step 1 decisions and verified baton
+
+- Conditional skip: visual companion was not offered or installed. The eight brainstorming questions concern text, source semantics, constraints, credibility and teaching scope; none asks the reviewer to choose a layout or compare mockups. The visual-looking receipt is a product illustration, not a visual design question. Vendored `references/vendor/superpowers/brainstorming/SKILL.md:24–28,143–162` makes the offer conditional on upcoming visual questions and explicitly routes text requirements/scope decisions to text. `references/vendor/superpowers/UPSTREAM.md:7–12` records the companion intentionally omitted in this headless-friendly kit.
 
 - Which activity? One fixed, fictional student exhibit caption, one loopback click, two exact public read-only Testnet records. Returned transaction status, linked non-payment operation type and unsupported physical-world statement keep separate meanings. Approved source: contract, brief, independently approved presentation and spec. No third-party runtime dependency, wallet, signing or new chain writes.
 - The real source pair returned HTTP 200 in parallel in 2.950s in a pre-build probe; the same-type wrong-parent record is negative-only. No application timing, test result, recorded video, event qualification or authorship of these records is inferred. The correct operation ID exceeds JS's safe integer limit and must remain a string. A broken upstream makes both checkable verdicts unavailable; the physical-world clause remains outside scope.
@@ -162,7 +164,22 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 **Signed external receipts (SHA-256):**
 - design-presentation.md: e9146242e39bc77b616b842f4efab69ee2ff866550bdba13f0f696dbb4787809
 - design-approval.md: ae14dc051abecaf6871a166bf2f136cc9da5d08de37448006879f4d423efd295
-- spec-approval.md: 20a4799fb22369af9fbd9a05bf017ce6cfebb6867ea48c08ef427255592684d4
+- spec-approval-original.md: 20a4799fb22369af9fbd9a05bf017ce6cfebb6867ea48c08ef427255592684d4
 - plan-review-round1.md: d83c52803032d3095a7b915ec836ced1b34da796ab76f7b74cc306aaf46ca69c
-- plan-approval.md: 8e6639fda88ebecdde9ad31142819f59def9f8562fadfb727c4c0bbe44ea1423
+- plan-approval-post-r1.md: 8e6639fda88ebecdde9ad31142819f59def9f8562fadfb727c4c0bbe44ea1423
 - six-checks.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
+
+
+### Conformance repair round 1 · 21:23 onward UTC
+
+- 21:23–21:27: independent auditor on `72261a9df05e49ff79ee5b515c1d1486b61f0340` returned DEVIATIONS. Two independent mechanical six-check corroborations passed, but semantic, ordering/recording and clean-boot coverage needed repair; no push/build. The four findings and all earlier substantive findings are preserved.
+- 21:27–21:29: in order, original architect copied the original kickoff constraints and all eight presentation questions/answers/sources verbatim into the spec; same product behavior. Separate fresh exact written-spec review followed the vendored Status/Issues/Recommendations format on blob `4c474dd7701df3a33cdb006a8d03525fe66ddfee`: Approved, no issues.
+- 21:29–21:31: original architect corrected Task 4's consumed `npm start` direct-dependency declaration and Task 5’s documentation of the provided offline checker. The independent §4 reviewer rechecked actual semantic interfaces as well as literal projection; 19 fenced blocks, commands and gates unchanged. Approved, no issues on plan blob `c8c559e6abb9a83671f5dd92776e60535726da5b`.
+- 21:31–21:33: manifest mechanically regenerated from the newly approved plan; two direct Requires lists changed. Toolchain pre-dispatch probes now use a separately provisioned isolated prefix, never not-yet-built `node_modules` paths. Verified versions with read-only commands in this architecture session. A fresh Step 2 session must run those probes again before dispatch. All other tollgate sections and public-fields-only draft preserved. Stage heading and conditional skip above corrected. Independent conformance re-audit requested on this whole committed baton.
+
+**Current signed receipts (SHA-256):**
+- step1-conformance-round1.md: 40d1106c45b96b08fbacf5ac64d7401cff01a6e9d85697c24327d597bf156c95
+- spec-approval.md: 316530d623129020eba0676d428528752e626bfaabc924ac26ed4c2e3c4d4220
+- plan-approval.md: e417a912b097400b1a27c39b3400f616cbbe405120dd57dd7bea8b9718d91217
+- clean-boot-tools-proof.txt: d9f0f95216ccc716549d8db6b336fcc8f14d91acdb9297d9c580c64bd31403f4
+- six-checks-after-repair.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
