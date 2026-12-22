@@ -4,10 +4,10 @@
 https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail • Deadline December 29, 2026, 20:00 UTC (December 30 at 01:30 IST). Working product 30/100 (tiebreaker), innovation 25, market fit 25, code quality 20. Personal project cutoff December 22 at 22:54:35 UTC.
 
 ## Project repo
-Pipeline-created private [vicarious-stack/claim-split](https://github.com/vicarious-stack/claim-split). At 21:44 UTC Hub verified its vicarious-stack account, private visibility and canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa, after a normal fast-forward. This is the E4 architecture baseline.
+Pipeline-created private [vicarious-stack/claim-split](https://github.com/vicarious-stack/claim-split). At 21:52 UTC Hub verified its vicarious-stack account, private visibility and canonical E4 main d1c92e2a23f4f51d4a49071a5b260c7880f6f521. E5 builds on that exact tip; only the Hub transports privately.
 
 ## Tollgate
-[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E5: all eight fresh stack rows and row 9 clear, actual row 18 degraded/nonblocking; see current E5 execution log. Step 2.5 awaits green product/recorder checks; 3 external form blocked on identity/manual gates.
+[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E5: all eight fresh stack rows and row 9 clear; actual worker row 17 responsive and row 18 degraded/nonblocking; 5/5 local product gates complete, audit outstanding. Step 2.5 awaits separate media/session checks and approvals; Step 3 external form remains blocked on identity/manual gates.
 
 ## Goal
 Build one original, narrow, demonstrable Stellar Testnet application in the open pool. No testnet or delivery evidence may be claimed before it exists.
@@ -19,18 +19,19 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
 - [x] 1: DONE. Independent architecture audit PASS; Hub verified exact private canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa at 21:44 UTC.
-- [ ] 2: in progress, five reviewed tasks; verified E4 private preflight is complete. E5 execution count: 5/5.
+- [ ] 2: five of five exact task commits and local gates verified; real live desktop and narrow money shot checked. Independent E5 conformance audit outstanding; private Hub transport deferred until PASS.
 - [ ] 2.5: pending, no script, recording, QC or release.
 - [ ] 3: preflight inventory at docs/gates/2026-12-22-gate-ledger.md; closing pending/blocked, no entry.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-E4 is pushed privately; run the five sequential task gates and an independent episode audit before new Hub transport.
+Independent auditor checks the complete local E5 Step 2 subject against the exact kit, canonical five tasks and real browser/source receipts. If PASS, Hub fast-forwards privately; Step 2.5 is a later episode.
 
 ## Open blockers
 No DoraHacks identity; owner license decision, full reachable-history/content clearance and evidence/eligibility review block publication or external form actions. [Single gate ledger](../gates/2026-12-22-gate-ledger.md). Row 18 effective settings are unverified but do not block the build.
 
 ## Decisions
+- E5 guide baton: the app independently succeeded on the actual local desktop and narrow teaching workflow. Unavailable states are tested with labeled local injections only. Close no external gate, do not treat the original design-time submission draft as a sent entry, do not replace the immutable architecture manifest’s initial pending tags: exact task commits and checked gates are the Step 2 completion source (doctrine §3.2). Private E5 bundle and verified Hub transport precede any new episode.
 - E5 before browser-heavy dispatch: row 17 rechecked by a separate worker, actual cloud browser inventory responded; receipt row17.txt SHA-256 52701ed28bf4a516d73bc3a9f0833d209b9b8ba069b21be27b0310dcdeeedb1d. No site contents read or navigation. Distinct from the required real application check.
 - E5: Hub shows preflight is canonical at d1c92e2a (private). All five tasks are read-only/localhost; manual gates stay outside the build. Serialized DAG; local transport commits under §16 are reviewed in a disposable clone before canonical integration. All actual launches request campaign gpt-6.2-astra/xhigh; no verified effective ID/effort.
 - E4: verified exact private architecture Hub receipt against the clean isolated clone. Which Day-1 gates run? None: contract/brief/spec and actual five bodies declare pure unauthenticated Testnet reads, with no keys, payments, accounts, signing or external deployment. Build and demo phases must recheck the exact public records, not represent a source alone as proof of a working app.
@@ -60,6 +61,7 @@ DoraHacks final submission is manual if and when a public, verified build exists
 | E5: claim-split:3 · Serve and render the one-click exhibit review | 2026-12-22T21:57:42Z | 2026-12-22T21:59:55Z | Scoped single-task commit 975d8d0adc; pre-integration and canonical gates passed. Red: missing dist/server.js. Strict compile and ten deterministic tests passed. The loopback handler serves local assets; empty/failed/inconsistent responses suppress both factual verdicts, not the scope boundary. No retry. |
 | E5: claim-split:4 · Prove browser failures offline and the live money shot separately | 2026-12-22T21:59:56Z | 2026-12-22T22:04:13Z | Scoped single-task commit 85e5aa4523; pre-integration and canonical gates passed. Red: missing browser harness module. Ten product tests plus separate offline and live Chromium gates passed. Real owned npm start and one actual click verified both source links, exact hash/ID/type/status, all three labels; simulator was confined to offline test. No retry. |
 | E5: claim-split:5 · Document the judge run path using locked schema R1 | 2026-12-22T22:04:14Z | 2026-12-22T22:05:06Z | Scoped single-task commit 78bd374b87; pre-integration and canonical gates passed. Red: schema exit 1 on bootstrap; green: exact ordered R1+event-overlay headings and stamp. Explicit license, source, localhost, non-submission and post-build-media boundaries preserved. No retry. |
+| E5: distinct live source, post-build independent browser and clean subject | public GETs 2026-12-22T21:55:21.619160+00:00; desktop/narrow click 2026-12-22T22:05:20.817Z | 2026-12-22T22:05:27.931Z | Fixed two records vs separate wrong-parent teaching control. Desktop/narrow browser actually observed all expected outcomes and exact source links, no public release, staging or real-world inference. |
 | First episode/boot | 19:54:35 | 19:55:40 | Verified exact kit, isolated repo, all 17 pack files, ledger snapshot, G1/G2 evidence and local capabilities. No idea selection. |
 | Contract/tollgate/runsheet and handoff | 19:55:40 | 19:56:23 | Local bundle requests first Hub create/push; no worker or paid resource used. |
 | Serialized idea-slot wait | 19:54:35 | 20:24:35 | Maximum wait elapsed by doctrine. Cursor Clinic included before start; no clock pause. |
@@ -302,15 +304,15 @@ cb45abb37fa81e9b1cab0ef3ab84f5d4a1061a498d1e2916f6160d594497c4f6  mastermind/SKI
 ```
 
 Ordered orchestrator headings and dispositions:
-- ## What this is — see subsequent task, decision and terminal receipts.
+- ## What this is — one orchestrator, five independent producers by task, kernel/review functions held by lead.
 - ## Boot (before any task) — boot proven (private canonical, manifest, eight tool probes, row 9 and independent row 18 receipt). 
-- ## The build loop — see subsequent task, decision and terminal receipts.
-- ## When a task fails (you are the mastermind now) — see subsequent task, decision and terminal receipts.
-- ## Mid-build regeneration — see subsequent task, decision and terminal receipts.
-- ## When the build is green (the hand-off you owe the user) — see subsequent task, decision and terminal receipts.
-- ## Parallelism (optional) — see subsequent task, decision and terminal receipts.
-- ## What you do NOT need in this mode — see subsequent task, decision and terminal receipts.
-- ## Boundaries — see subsequent task, decision and terminal receipts.
+- ## The build loop — five dependency-serialized task receipts below; all scoped and gated before and after local main integration.
+- ## When a task fails (you are the mastermind now) — conditional only. Any actual retries/failures are recorded against the corresponding task; otherwise no failure escalation.
+- ## Mid-build regeneration — not invoked: no approved design or task regeneration in this episode.
+- ## When the build is green (the hand-off you owe the user) — see E5 acceptance below; Hub-only push requested after independent audit, no release.
+- ## Parallelism (optional) — manifest forms a sequential critical path; no two implementation tasks ran together. Separate read-only capability probe did not touch product.
+- ## What you do NOT need in this mode — no external kernel/account rotation, Claude variants or production toolchain dependencies beyond the spec.
+- ## Boundaries — no product code authored by lead, secrets, new transaction, deployment, submission, funds or external publication.
 
 ### E5 task 1 · Pin the compile and clean install foundation
 
@@ -341,3 +343,14 @@ Expected TDD red confirmed (7b26daab2c5cdb73fa3b07ae90d9fb1e5dce6ea3497f52e8fa45
 Request: standard/medium in plan; campaign dispatched gpt-6.2-astra/xhigh, effective ID and effort unverified. Non-gated by exact flags and content. All dependencies committed before dispatch. Payload task5-prompt.txt SHA-256 bde8420353f02f653e9df123c809a5bd0747eefc5d15e7d47c59d26fb9ef1a25; §16 + unchanged §3, inline conventions, verbatim block, upstream signature(s). Independent worker transport patch SHA-256 349329516f290e1ac345791b2621afc7db19bbcbf86221ffea83ff63bcae55c4.
 
 Expected TDD red confirmed (5d590080076492316f6cc1551dffb9366483ed4bbfa886c75a092714f3e46c35); worker gate green (4046120d47da0735bce856f20e8d6aabc09140388f19ae617a9bd7d6bbc6a5dc). Lead locally staged and compared every declared path, read full diff, then ran exact gate on staged candidate before canonical integration (c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431); applied via git am --3way, exact files/bytes and commit message, re-ran exact gate (c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431). No product secret/fixture in live path. Commit `78bd374b87fbb04e47059ab47d6b5558538ea39a` — `docs: explain the Claim Split judge path`. Red: schema exit 1 on bootstrap; green: exact ordered R1+event-overlay headings and stamp. Explicit license, source, localhost, non-submission and post-build-media boundaries preserved. No retry.
+
+### E5 terminal guide baton · pending independent conformance
+
+Five exact local production commits in plan order: 1: `1f2c0014d65a433d63cea75b831971812aba090a`, 2: `ac9535b460d586dfb95e66bd9a8284bf70c98821`, 3: `975d8d0adc2728f4e2928b171f71036f80647f63`, 4: `85e5aa452356b002b0e27a2de516e1d1618154a5`, 5: `78bd374b87fbb04e47059ab47d6b5558538ea39a`. Canonical final README retains only explicit post-build media markers (not invented endpoints), genuine public links, correct licensing hold and run path. No app/video deployment or release.
+
+Independent public source observation 2026-12-22T21:55:21.619160+00:00–2026-12-22T21:55:25.395636+00:00, receipt SHA-256 `9f46ecd8ec13278b3fb6cd3d787102442ccd04a6d4ab41e6ba16fb1dbdb74ab8`: HTTP 200 HAL+JSON on both fixed records, matching parent/status, one operation, creation type create_account and the cited transaction successful. Third ordinary read of the separately known same-type control shows a different parent and operation ID: used only by tests, never production. Third-party teaching inputs, not entrant-generated evidence. No real-world physical verdict.
+
+- Actual desktop 1440×1000, 2026-12-22T22:05:20.817Z, click to three visible labels 4767 ms (one observation, not an SLA); initially all unchecked, then Matches / Conflicts / Outside this source. Exact links, IDs/status/type and source marker verified. No horizontal overflow. Private still SHA-256 `159d8d84ade0b484c694e8b9ae34b8b70dc345da62584c525c90f30ce6387002`; not a rendered demo or uploaded asset.
+- Actual narrow 390×844, 2026-12-22T22:05:26.542Z, click to three visible labels 643 ms (one observation, not an SLA); initially all unchecked, then Matches / Conflicts / Outside this source. Exact links, IDs/status/type and source marker verified. No horizontal overflow. Private still SHA-256 `ef59b74880ece8e114b567ea54b5d2ad5a501982abc312bf179e4282d939b6d7`; not a rendered demo or uploaded asset.
+
+Production browser receipt SHA-256 `84fbb914ce8b1de009f3c42b86bcbe471a3d7f78165dbbbf9b4305b6bcc5a323`. Close only Step 2 after independent PASS. E4 ledger: zero day-one blockers or deployment tasks. Step 2.5 must re-run the real live check and separately resolve script/storyboard/recording/QC; Step 3 closing must check license, full history, eligibility/attribution and owner-only authenticated form. Remote transport only via verified private Hub; none performed by this lead. Distinct audit request 2026-12-22T22:05:29Z.
