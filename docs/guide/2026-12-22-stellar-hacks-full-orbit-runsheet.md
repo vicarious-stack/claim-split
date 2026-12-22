@@ -4,10 +4,10 @@
 https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail • Deadline December 29, 2026, 20:00 UTC (December 30 at 01:30 IST). Working product 30/100 (tiebreaker), innovation 25, market fit 25, code quality 20. Personal project cutoff December 22 at 22:54:35 UTC.
 
 ## Project repo
-Hub verified the private, renamed [claim-split](https://github.com/vicarious-stack/claim-split) repository at be1dd3f20861707db6b21b1e7f9203aad232a3f3, 20:53 UTC, after applying the approved description. Credentials and machine access stay with Hub.
+Pipeline-created private [vicarious-stack/claim-split](https://github.com/vicarious-stack/claim-split). At 21:44 UTC Hub verified its vicarious-stack account, private visibility and canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa, after a normal fast-forward. This is the E4 architecture baseline.
 
 ## Tollgate
-[Report](../tollgate/2026-12-22-tollgate.md). Boot rows 1–4 passed via isolated checkout and verified Hub CLI. Optional native/extension features unavailable; external submission unavailable. Confirm new-session capabilities before use.
+[Report](../tollgate/2026-12-22-tollgate.md). Step 1 canonical/done. Step 2 E4: all eight stack rows and row 9 clear, row 18 degraded/nonblocking, 0/5 product tasks. Step 2.5 awaits green product/recorder checks; 3 external form blocked on identity/manual gates.
 
 ## Goal
 Build one original, narrow, demonstrable Stellar Testnet application in the open pool. No testnet or delivery evidence may be claimed before it exists.
@@ -18,16 +18,21 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 ## Step status
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
 - 0: DONE. Independent conformance PASS, corrected audit, and hub verified push/rename/description/private canonical main be1dd3f20861707db6b21b1e7f9203aad232a3f3.
-- 1: independent local conformance AUDIT PASS on the repaired whole baton. NEEDS-GH: Hub fast-forward and exact remote verification remain required before Step 2. Steps 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
+- [x] 1: DONE. Independent architecture audit PASS; Hub verified exact private canonical main 91ecd46c8ddc98df6827cc89f70f724cbec71eaa at 21:44 UTC.
+- [ ] 2: in progress, five reviewed tasks; E4 boot and preflight inventory only (0/5).
+- [ ] 2.5: pending, no script, recording, QC or release.
+- [ ] 3: preflight inventory at docs/gates/2026-12-22-gate-ledger.md; closing pending/blocked, no entry.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Hub fast-forwards the private canonical main and verifies identity, visibility and the exact final SHA. Only after exact remote tip verification: Step 2 boot, stack reprobe and gate-concierge preflight, then five planned tasks. Do not start product work from this local architecture checkpoint.
+Hub normally fast-forwards the preflight bundle into the same **private** main and verifies the exact SHA and repo visibility. Only then, a fresh Step 2 lead runs its session card and dispatches dependency-ready claim-split:1. No application implementation before this transport.
 
 ## Open blockers
-No active DoraHacks account identity at Hub. Native cloud desktop/wallet increments unverified; headless browser-only path possible. No hard row for idea boot is failing.
+Local preflight ledger requires private Hub transport before product workers. No DoraHacks identity; owner license decision, full reachable-history/content clearance and evidence/eligibility review block publication or external form actions. [Single gate ledger](../gates/2026-12-22-gate-ledger.md). Row 18 effective settings are unverified but do not block the build.
 
 ## Decisions
+- E4: verified exact private architecture Hub receipt against the clean isolated clone. Which Day-1 gates run? None: contract/brief/spec and actual five bodies declare pure unauthenticated Testnet reads, with no keys, payments, accounts, signing or external deployment. Build and demo phases must recheck the exact public records, not represent a source alone as proof of a working app.
+- E4 ADAPTER-GAP: cloud browser responds for lead and nested probe, native desktop not granted. Field 16 requests gpt-6.2-astra/xhigh even for the harmless probe; no effective attestation, use degraded/inherit explanation in Routing. No global config touched. Locked contract fields 11–13 override the literal generic signup line in the kit kickoff; the populated access field and contract prefix explicitly withhold any such authority.
 - REUSE full per LEAD DOCTRINE §10: intact event pack copied, tested byte-for-byte, with event identity and date verified against Hub G1.
 - Confirmed crowd, timeline and published judging: Working product is the largest factor. Choose safe-feasible as guide §Strategy directs because of clock and working-product weight.
 - ADAPTER-GAP: separate worktrees on shared cloud host; no direct access to owner's desktop or GitHub. The Hub executes private repo operations; for outward publication it must independently clear content/privacy checks.
@@ -37,11 +42,15 @@ No active DoraHacks account identity at Hub. Native cloud desktop/wallet increme
 - Contract: docs/autopilot/2026-12-22-campaign-contract.md.
 
 ## Parked
+Owner licensing; Hub review and owner clearance of all reachable private history; owner evaluation of eligibility and third-party teaching evidence; owner-only authenticated form fill, and a separately chosen final Submit. No public URL or entry exists. See ledger for tools/order.
+
 DoraHacks final submission is manual if and when a public, verified build exists. Owner would need to use their own eligible logged-in account to review the rules and any submission; no existing draft or entry is assumed. Native/wallet media or permissions will be reevaluated only if actually needed.
 
 ## Timing
 | Work | UTC start | UTC end | Result / retries |
 |---|---|---|---|
+| E4: canonical parcel and session cards | 21:44 UTC Hub handoff; isolated initial clone 21:45:12 | 21:46:26 | All eight exact stack rows plus 9 passed. Separate nested 17/18 receipt at 21:46:16; stored harmless sentinel removed. No product gate. |
+| E4: exact prompt verification, inventory, classification, ledger | 21:46:26 | 21:47:27 | Two separate kickoffs prepared from original templates; 13 rows, no applicable day-one gate or external action. |
 | First episode/boot | 19:54:35 | 19:55:40 | Verified exact kit, isolated repo, all 17 pack files, ledger snapshot, G1/G2 evidence and local capabilities. No idea selection. |
 | Contract/tollgate/runsheet and handoff | 19:55:40 | 19:56:23 | Local bundle requests first Hub create/push; no worker or paid resource used. |
 | Serialized idea-slot wait | 19:54:35 | 20:24:35 | Maximum wait elapsed by doctrine. Cursor Clinic included before start; no clock pause. |
@@ -194,3 +203,60 @@ Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bo
 - six-checks-final.txt: 19d905a81f643b1c39fbd8f47835ac220169750cf2460b84a03a0bf9edb4de22
 
 21:43 UTC: fresh independent §0g Step 1 local conformance re-audit **PASS** on exact parent `37626f7adb1e033895644d762e58ad5c42df08f0`; signed receipt SHA-256 `fba10fcd68635a6072fdb55e62a67daf746e5b4d6f680235904e6418b5fcbe06`. Auditor independently reran the six manifest checks, verified the declared interfaces against the task bodies, independently verified read-only clean-boot tools, and checked the four ordered repair groups and final explicit budget header against the actual kit and guide list. No application results or outward action. This audit-receipt/status update is the only post-audit change. Hub must fast-forward its existing private canonical main and verify exact SHA before the preflight/task episode. Episode 3 local work, approximately 20:54–21:43 UTC.
+
+
+## Step 2 E4 · boot and gate-concierge preflight
+
+Immutable kit ZIP SHA-256: 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8. Incoming canonical P2.bundle SHA-256: 3e22658de6f76fd693a6d6a7d85f14a06b1610b71e09acaced65332a9707c3c0. Separate private clone and kit outside the project. This is not a completed build.
+
+**Role opening notices delivered to Hub:** “I'm using the orchestrator skill to build this plan — I'll dispatch a subagent per task, prove each gate, and commit.” “I'm using the gate-concierge skill — I'll inventory every human-gated task into a committed gate ledger with the tool plan per gate, then wait for your go on each one.” The contract supplies only applicable enumerated consents. No owner interruption. Requested lead gpt-6.2-astra/xhigh; effective model and effort unavailable, not inferred.
+
+**Orchestrator headings (original order):**
+- [x] What this is: role notice and campaign mode.
+- [x] Boot (before any task): fresh exact architecture; entire DAG, plan content, quick buildability and direct-provider check; eight stack probes and matrix 9; resolve Routing with a real fresh separately dispatched probe; see tollgate.
+- [ ] The build loop: 0/5, not entered before mandatory private ledger transport. Only Task 1 is ready.
+- [ ] When a task fails (you are the mastermind now): conditional: no task attempted.
+- [ ] Mid-build regeneration: conditional: no plan bug or changed plan/manifest.
+- [ ] When the build is green (the hand-off you owe the user): not green. Money shot not tested and no video.
+- [ ] Parallelism (optional): no concurrent work; the five-task DAG is effectively sequential.
+- [x] What you do NOT need in this mode: no external kernel or account switching.
+- [x] Boundaries: no product code or external action from preflight.
+
+**Ordered gate-concierge stages:**
+- [x] Stage 1 — Inventory every gate: re-probed this session’s card (5–8, 15) before gate inventory, then verified the canonical checkout/brief/spec/plan, manifest, event and submission draft and blockers. Five human_gate flags false and no gate_profile; semantic review of steps, files and gates found no signing, deploy, money or secret action. No earlier ledger existed. All implicit classes inventoried.
+- [x] Stage 2 — Classify each gate into a tier: 13 rows distinguish tier, pass, tool plan, human moment, risk and explicit state. Effectively no runnable day-one gate. Normal public Testnet GETs are an application input, not provider onboarding.
+- [x] Stage 3 — Write and present the gate ledger, then STOP: first and only ledger at docs/gates/2026-12-22-gate-ledger.md with recommended order. No pending gate executed. Private push is a required Hub action, not yet claimed.
+- [ ] Stage 4 — Execute a consented gate, verify, record: conditional, nothing runnable; no faucet library writeback, wallet or secret. No closing action or evidence of submission. See gate-concierge/SKILL.md, Two passes, one ledger and Stage 4.
+
+**Guide baton check for this partial episode:** prior spec/plans/manifest/draft/tool rows locked; six design-baton checks independently rerun and approved source paths, README scope and five pending commits corroborated. Gate ledger acknowledges unexecuted work, no green build or money-shot proof. Step 2.5 and complete Step 3 baton checks remain explicitly outstanding.
+
+**Exact Step 2 / preflight kit reads (SHA-256):**
+- README.md: b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3
+- references/roles.md: 56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a
+- references/conventions.md: 5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521
+- references/repo-bootstrap.md: 3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d
+- references/campaign-contract.md: b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad
+- references/tollgate.md: fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21
+- guide/SKILL.md: 5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0
+- autopilot/SKILL.md: 257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022
+- orchestrator/SKILL.md: 33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83
+- prompts/INVOKE_ORCHESTRATOR.md: ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc
+- gate-concierge/SKILL.md: 79329473572911321a792738c24549657e6131ccbc38c649288c99572dc21b53
+- prompts/INVOKE_GATE_CONCIERGE.md: f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf
+- references/model-routing.md: 182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c
+- references/task-contract.md: 7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91
+- references/faucets/README.md: 2d6b2e55134a9c8dd7a0c06597831635afdf1e7fb9930e3da9930e8d7121c090
+- references/readme-schemas.md: afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5
+- mastermind/SKILL.md: cb45abb37fa81e9b1cab0ef3ab84f5d4a1061a498d1e2916f6160d594497c4f6
+- executor/SKILL.md: 2e659e3f400b082d2710186728d1c0f44270bc0c06e2f1ed3f2d4803ca9bd01d
+- demo-studio/SKILL.md: 4555d66c3100434ed68ae042ecce8c074973185ad5654fe4b9a8327eaaf9f6f1
+- prompts/INVOKE_DEMO_STUDIO.md: 144f3068a8b63ac4981688efad7ee77d6f10d2288da5bb0446f21c92a001679c
+
+**External proof digests:**
+- orchestrator-kickoff.txt: 781d51017ca7c0ee180c42375058724d38d4c173333a56d52b700bb7675a200e
+- preflight-kickoff.txt: dbf9d49a57992a33cabcd6d1af2a7ebadcf06611a55d7b1f97e44f9e5de4966e
+- session-probe.txt: 041fb517dfdab3da590a8bcf67f29d5b458ca800d7fbf5a5276707d351ec441e
+- boot-probe.txt: 513cdd921e81fecfe72a49e18457d282ee916bb7c453c91c233943b72968ea52
+- project-read-receipts.sha256: a9444514c0d1ed02160e559d49dff93588d66d5c97698f6876d86b0a49a5663f
+
+Both self-contained kickoff bodies preserve every fixed template literal; only the four bracket slots were populated, after the bounded contract prefix. The generic signup boilerplate does not authorize signup. No external form or credential use.
