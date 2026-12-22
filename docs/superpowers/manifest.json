@@ -1,0 +1,206 @@
+{
+  "project": "claim-split",
+  "spec": "docs/superpowers/specs/2026-12-22-claim-split-design.md",
+  "subsystems": [
+    "claim-split"
+  ],
+  "tasks": [
+    {
+      "id": "claim-split:1",
+      "subsystem": "claim-split",
+      "title": "Pin the compile and clean install foundation",
+      "plan": "docs/superpowers/plans/2026-12-22-claim-split.md",
+      "depends_on": [],
+      "effort": "low",
+      "files": {
+        "create": [
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json"
+        ],
+        "modify": [
+          ".gitignore"
+        ],
+        "test": [
+          "tests/toolchain.test.mjs"
+        ]
+      },
+      "provides": [
+        "npm run build",
+        "npm test",
+        "npm start"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "c=$(mktemp -d) || exit 1; trap 'rm -rf \"$c\"' EXIT; npm ci --cache \"$c\" --ignore-scripts --no-audit --no-fund && node --test tests/toolchain.test.mjs && printf '%s\\n' PASS",
+        "expect": "PASS"
+      },
+      "commit": "build: pin the Claim Split toolchain",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "claim-split:2",
+      "subsystem": "claim-split",
+      "title": "Validate the exact Horizon pair and failure priority",
+      "plan": "docs/superpowers/plans/2026-12-22-claim-split.md",
+      "depends_on": [
+        "claim-split:1"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/proof.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/proof.test.mjs"
+        ]
+      },
+      "provides": [
+        "type CheckResult",
+        "evaluatePair(transaction: unknown, operation: unknown): CheckResult",
+        "readHorizon(fetcher?: typeof fetch, budgetMs?: number): Promise<CheckResult>"
+      ],
+      "requires": [
+        "npm run build",
+        "npm test"
+      ],
+      "gate": {
+        "run": "c=$(mktemp -d) || exit 1; trap 'rm -rf \"$c\"' EXIT; npm ci --cache \"$c\" --ignore-scripts --no-audit --no-fund && npm test && printf '%s\\n' PASS",
+        "expect": "PASS"
+      },
+      "commit": "feat: validate the exact public Testnet evidence pair",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "claim-split:3",
+      "subsystem": "claim-split",
+      "title": "Serve and render the one-click exhibit review",
+      "plan": "docs/superpowers/plans/2026-12-22-claim-split.md",
+      "depends_on": [
+        "claim-split:1",
+        "claim-split:2"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/server.ts",
+          "src/start.ts",
+          "src/page.ts",
+          "web/index.html",
+          "web/style.css"
+        ],
+        "modify": [],
+        "test": [
+          "tests/server.test.mjs"
+        ]
+      },
+      "provides": [
+        "createClaimServer(check?: () => Promise<CheckResult>): Server",
+        "GET /api/check -> CheckResult",
+        "URL http://127.0.0.1:4173/"
+      ],
+      "requires": [
+        "npm run build",
+        "npm test",
+        "npm start",
+        "type CheckResult",
+        "readHorizon(fetcher?: typeof fetch, budgetMs?: number): Promise<CheckResult>"
+      ],
+      "gate": {
+        "run": "c=$(mktemp -d) || exit 1; trap 'rm -rf \"$c\"' EXIT; npm ci --cache \"$c\" --ignore-scripts --no-audit --no-fund && npm test && printf '%s\\n' PASS",
+        "expect": "PASS"
+      },
+      "commit": "feat: render the one-click exhibit review locally",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "claim-split:4",
+      "subsystem": "claim-split",
+      "title": "Prove browser failures offline and the live money shot separately",
+      "plan": "docs/superpowers/plans/2026-12-22-claim-split.md",
+      "depends_on": [
+        "claim-split:1",
+        "claim-split:2",
+        "claim-split:3"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "tests/browser/package.json",
+          "tests/browser/package-lock.json",
+          "tests/browser/harness.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/browser/offline.test.mjs",
+          "tests/browser/live.test.mjs"
+        ]
+      },
+      "provides": [
+        "node --test tests/browser/offline.test.mjs",
+        "node --test tests/browser/live.test.mjs"
+      ],
+      "requires": [
+        "npm run build",
+        "npm test",
+        "type CheckResult",
+        "createClaimServer(check?: () => Promise<CheckResult>): Server",
+        "GET /api/check -> CheckResult",
+        "URL http://127.0.0.1:4173/"
+      ],
+      "gate": {
+        "run": "c=$(mktemp -d) || exit 1; trap 'rm -rf \"$c\"' EXIT; npm ci --cache \"$c\" --ignore-scripts --no-audit --no-fund && npm test && npm ci --prefix tests/browser --cache \"$c\" --ignore-scripts --no-audit --no-fund && node --test tests/browser/offline.test.mjs && node --test tests/browser/live.test.mjs && printf '%s\\n' PASS",
+        "expect": "PASS"
+      },
+      "commit": "test: prove browser failure semantics and the live Testnet click",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "claim-split:5",
+      "subsystem": "claim-split",
+      "title": "Document the judge run path using locked schema R1",
+      "plan": "docs/superpowers/plans/2026-12-22-claim-split.md",
+      "depends_on": [
+        "claim-split:1",
+        "claim-split:3",
+        "claim-split:4"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [
+        "README schema R1-web-app v1 + event-overlay"
+      ],
+      "requires": [
+        "npm start",
+        "npm test",
+        "URL http://127.0.0.1:4173/",
+        "node --test tests/browser/live.test.mjs"
+      ],
+      "gate": {
+        "run": "node -e 'const lines=require(\"node:fs\").readFileSync(\"README.md\",\"utf8\").split(/\\r?\\n/); const stamp=\"<!-- readme-schema: R1-web-app v1 + event-overlay -->\"; const want=[\"# Claim Split\",\"## Demo\",\"## What it does\",\"## Quickstart\",\"## Built at Stellar Hacks: Full Orbit\",\"## How it works\",\"## Tech stack\",\"## Run locally\",\"## How to run\",\"## License\"]; let fence=false; const got=lines.filter(l=>{if(l.startsWith(String.fromCharCode(96).repeat(3))){fence=!fence;return false;}return !fence && /^#{1,2} /.test(l);}); const ok=!fence && lines[0]===stamp && JSON.stringify(got)===JSON.stringify(want); console.log(ok?\"PASS\":\"FAIL\"); process.exitCode=ok?0:1;'",
+        "expect": "PASS"
+      },
+      "commit": "docs: explain the Claim Split judge path",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    }
+  ]
+}
