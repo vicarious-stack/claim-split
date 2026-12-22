@@ -17,12 +17,12 @@ Reuse the matching Dec 16 pack intact (6 days old, 17 files verified byte-for-by
 
 ## Step status
 - 0a: done by explicit full-pack reuse, not a new extract or audit. See docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md; older profile and SDK gaps remain identified there.
-- 0: selected and independently approved; Claim Split brief local, independent conformance audit and Hub push/rename are still required before architecture.
+- 0: selected and independently approved; local conformance AUDIT PASS on exact reviewed brief, pending Hub fast-forward push/rename and verified remote main before architecture.
 - 1 / 2 / 2.5 / 3: pending. No build, deployment, recording, release or submission claimed.
 - Current seat: requested gpt-6.2-astra, xhigh. Not independently verifiable.
 
 ## Next action
-Finish independent conformance audit, then Hub fast-forward pushes and renames the private project to claim-split. Verify exact remote main before Step 1 dispatch.
+Hub fast-forward pushes and renames the private project to claim-split, updates description and verifies exact remote main, then Step 1 can start.
 
 ## Open blockers
 No active DoraHacks account identity at Hub. Native cloud desktop/wallet increments unverified; headless browser-only path possible. No hard row for idea boot is failing.
@@ -99,4 +99,6 @@ ADAPTER-GAP: immutable kit ZIP and separate cloud folders substitute for per-hos
 
 Known weaknesses: no competitive head-to-head advantage established (especially against PROOF and Issue Margin); classroom demand unvalidated; independent reproducible application/demo still pending. Never confuse a public source read or static fixture with a verified application run, real-world claim or a transaction we created.
 
-Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bounded comparative axis despite an honest no-decisive-win fallback; (2) architect kickoff changed the fixed resource-pack parenthetical and used project cutoff for the event deadline. Corrected both: exact template wording/event deadline restored, project cutoff remains in dispatch, precise documented classroom task-coverage comparison on the existing Innovation axis. Independent quality re-approval received; final score and incremental novelty unchanged. Re-audit pending, and Hub push+rename still required. Neither H2H found a decisive win; no build/demand evidence yet. No security, custody, signing, funds, hosting or public release authorized by this step.
+Audit round 1 returned two deviations on ba4b813: (1) framing lacked specific bounded comparative axis despite an honest no-decisive-win fallback; (2) architect kickoff changed the fixed resource-pack parenthetical and used project cutoff for the event deadline. Corrected both: exact template wording/event deadline restored, project cutoff remains in dispatch, precise documented classroom task-coverage comparison on the existing Innovation axis. Independent quality re-approval received; final score and incremental novelty unchanged. Round-2 local AUDIT PASS; Hub push+rename still required. Neither H2H found a decisive win; no build/demand evidence yet. No security, custody, signing, funds, hosting or public release authorized by this step.
+
+20:52 UTC, independent §0g conformance AUDIT PASS of exact reviewed parent edf8a5c16a06df52e0dd4923a82834db28156541. Verified clean single-main ancestry, exact unchanged final brief, all frozen evidence and kit digest receipts, cold/panel and quality re-approval, corrected kickoff literals/event deadline, no claimed remote check. This log is the only post-audit change. Remote canonical ref verification by Hub is still a prerequisite.
