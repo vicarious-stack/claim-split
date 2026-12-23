@@ -21,3 +21,17 @@
 | 13. Final Submit | C: owner-only, distinct from filling | closing | No agent submission. Owner rechecks live identity, certified facts, public links and actual form; only the owner may choose to press Submit. Save the platform confirmation if it occurs. | Owner separately decides, presses Submit, and checks confirmation. | Irreversible external entry, licensing/publicity implications. | blocked (parked: manual; no confirmation) |
 
 No day-one gate ran. No faucet attempt, signup, CAPTCHA, ToS acceptance, OTP, key, wallet, funding, deploy, credential, external form, upload or repository visibility action. The ignored project-root .env capability probe used only a harmless sentinel and removed it; no secret exists or is needed. Payment, real funds, mainnet, main wallet, credential entry on behalf of the owner, KYC/tax documentation and dangerous/destructive repository operations remain outside this workflow; no award or verification is claimed. Do not open these flows.
+
+## Closing pass, 2026-12-23
+
+The owner approved a Testnet burner, a project-owned Testnet transaction, an MIT license and publishing the source after tests and a secret scan. These rows supersede the 2026-12-22 statuses above. Acting GitHub identity: `vicarious-stack`.
+
+| Gate | Tool plan | Status |
+| --- | --- | --- |
+| Create a Testnet-only burner | Stellar CLI 30.0.1 `keys generate full-orbit-claim-split --network testnet --secure-store` | Done. Public address `GCDX52C2L3RKAQZALJS3EQEYOCTPECZYGI42OTRYMQUBRHMTXXYKH44I`; the key stays in the OS credential store. |
+| Fund it | Friendbot through `stellar keys fund` | Done. Funding transaction `c4f721c5389e931dcd8ff3c5b9bc71667596d328390815cdea307ef33584b887`. |
+| Create the project receipt | `stellar tx new manage-data`, signed by the burner | Done. Transaction `dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4`, saved in [testnet-proof.json](testnet-proof.json). `npm run verify:testnet` passed. |
+| MIT license | `LICENSE` | Done. |
+| History and content scan | `git log --all -p` searched for keys, tokens, emails and local paths | Done. Only placeholder and noreply author addresses; no secrets or personal data found. |
+| Make the source public | `gh repo edit --visibility public`, then an anonymous clone | Approved; run after this commit. |
+| Fill and submit the DoraHacks entry | Entrant's own browser with [submission-draft.md](submission-draft.md) | Open. Owner only: sign-in, form and Submit. |

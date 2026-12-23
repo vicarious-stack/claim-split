@@ -26,6 +26,8 @@ test('offline real UI: keyboard, duplicate activation, delayed response and stal
       assert.equal(await page.getByText('Not checked yet', { exact: true }).count(), 3);
       assert.equal(count, 0);
       await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement?.value), 'project');
+      await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(() => document.activeElement?.id), 'check');
       await page.keyboard.press('Enter');
       await expectVisibleText(page, 'tx-status', 'Matches');
@@ -53,6 +55,7 @@ test('offline real UI: keyboard, duplicate activation, delayed response and stal
       ]);
       assert.equal(enteredInTime, true);
       await expectVisibleText(page, 'tx-status', 'Checking…');
+      assert.equal(await page.getByRole('radio', { name: /Third-party receipt/ }).isDisabled(), true);
       assert.equal(await button.getAttribute('aria-disabled'), 'true');
       assert.equal(await page.evaluate(() => document.activeElement?.id), 'check');
       assert.equal(await page.locator('#details').isVisible(), false);

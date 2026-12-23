@@ -1,47 +1,79 @@
 <!-- readme-schema: R1-web-app v1 + event-overlay -->
 # Claim Split
 
-Review three exhibit-caption claims against one Stellar Testnet receipt.
+Check three sentences from an exhibit caption against one Stellar Testnet receipt.
 
-## Demo
-
-TBD-post-build:demo video URL
-
-TBD-post-build:live browser screenshot
+![The three verdicts after a live check](docs/evidence/claim-split-testnet.png)
 
 ## What it does
 
-A successful receipt may make a whole exhibit label look convincing. Claim Split lets a student exhibit reviewer check one fictional caption against two exact records. It shows what matches an observed field, what conflicts, and what needs another source. A Testnet record cannot establish whether a physical prize was handed over.
+A successful receipt can make a whole exhibit label look proven. Claim Split is a small teaching example for a student exhibit reviewer. It takes one fictional caption and judges each sentence on its own:
 
-## Quickstart
+- **Matches** an observed field: the cited transaction succeeded.
+- **Conflicts** with an observed field: the caption says the operation was Set Options.
+- **Outside this source**: a student received a physical prize. No Testnet record can show that.
+
+## How to run
+
+You need Node.js 22.12 or later (checked with Node 24 on Windows) and npm.
 
 ```sh
 npm ci --ignore-scripts
 npm start
 ```
 
-Open [Claim Split on your computer](http://127.0.0.1:4173/) and select **Check against Testnet**. A usable exact pair evaluates the three caption rows in one view. If the pair cannot be read or validated, both factual rows say **Unavailable** while the physical claim stays **Outside this source**.
+`npm start` is the demo start command. Open http://127.0.0.1:4173/ and select **Check against Testnet**.
 
-## Built at Stellar Hacks: Full Orbit
+No environment variables or secrets are needed. `PORT` is optional and changes the port. The check needs internet access to `horizon-testnet.stellar.org`.
 
-Solo + AI; single open pool, non-financial education. The event work is the local Claim Split app and its checks. The cited transactions are pre-existing public Stellar Testnet teaching inputs, not project-created evidence and not a claim of venue, judging, or eligibility.
+## Stellar Testnet evidence
+
+The default receipt was signed by this project's own Testnet burner account, [`GCDX52C2…H44I`](https://stellar.expert/explorer/testnet/account/GCDX52C2L3RKAQZALJS3EQEYOCTPECZYGI42OTRYMQUBRHMTXXYKH44I) (funded by Friendbot):
+
+- Transaction [`dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4`](https://stellar.expert/explorer/testnet/tx/dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4), ledger 6403114
+- Operation [`27501165222592513`](https://horizon-testnet.stellar.org/operations/27501165222592513), Manage Data
+
+Check it again yourself (needs internet, no wallet or key):
+
+```sh
+npm run verify:testnet
+```
+
+It confirms the transaction succeeded, was signed by that account, and reads back through the app's own validation. The receipt is saved in [testnet-proof.json](docs/gates/testnet-proof.json). Testnet is reset from time to time; after a reset the command fails and the app reports **Unavailable**.
+
+**Third-party receipt** in the app selects an earlier public sample that this project did not create ([transaction](https://horizon-testnet.stellar.org/transactions/034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd), a Create Account operation). It is not evidence of this project's own activity.
 
 ## How it works
 
-A local server makes two fixed public Horizon Testnet GETs and validates the exact transaction ID/hash, operation ID, parent hash and matching status before showing any factual result. Use [Transaction JSON](https://horizon-testnet.stellar.org/transactions/034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd) and [Operation JSON](https://horizon-testnet.stellar.org/operations/27442934055964673) to inspect the inputs. The observed teaching pair reports successful transaction and Create Account operation. Testnet may reset; the live check does not use a saved response or swap another record in. It does not verify payment, identify people, or infer physical facts.
+The local server makes two fixed Horizon Testnet reads for the selected receipt. It checks the transaction hash, operation ID, parent transaction and success flag against each other before showing any factual verdict. If either record cannot be read or fails a check, both factual rows say **Unavailable**. Nothing is replayed from a saved response.
+
+## Checks
+
+```sh
+npm test
+npm run test:browser
+npm run test:browser:live
+npm run verify:testnet
+```
+
+`npm test` runs the unit and local server tests. The browser checks use Chrome or Edge if installed; otherwise run `npx playwright-core install chromium` first. The `live` check and `verify:testnet` need Testnet.
+
+## Limits
+
+- The caption and its three sentences are fixed and fictional. The app does not read or parse captions you supply.
+- Only the two receipts above can be checked.
+- It does not verify payments, identify people or infer anything physical.
+- The project's record is a placeholder Manage Data entry made for this example.
+- There is no smart contract, hosted deployment or demo video.
 
 ## Tech stack
 
-Node.js 22.12 or later; TypeScript 5.9.3, native Node HTTP and fetch, HTML/CSS and browser DOM. No runtime npm packages, wallet, Stellar SDK, keys or deployment.
+TypeScript 5.9.3, Node's built-in HTTP server and `fetch`, plain HTML, CSS and DOM. No runtime npm packages, Stellar SDK or keys. `playwright-core` is used only by the browser checks.
 
-## Run locally
+## Built at Stellar Hacks: Full Orbit
 
-Install with `npm ci --ignore-scripts` and start with `npm start`. Test with `npm test`; deterministic tests only use local inputs and loopback. A normal modern browser is enough for use. Optional clean-clone Linux x64 browser QA uses a separate package install: run `npm ci --prefix tests/browser --ignore-scripts`, then `node --test tests/browser/offline.test.mjs` and `node --test tests/browser/live.test.mjs` after the app is built. The live browser test needs Horizon Testnet access; it does not replay a fixture.
-
-## How to run
-
-Use Node.js 22.12 or later with npm. There are no environment variables or secrets to set. After `npm ci --ignore-scripts`, the single demo-start command is `npm start`. Open http://127.0.0.1:4173/ and click the only check button. Live checks require internet access to the public Horizon Testnet host.
+Single open pool; education and Testnet data literacy, not a financial product. Solo builder with AI assistance. The `docs/` folder holds the planning notes from the build.
 
 ## License
 
-No open-source license has been added to this repository. The owner must decide licensing and public-source release before any manual event submission; this README does not grant a license or assert open-source compliance.
+[MIT](LICENSE).

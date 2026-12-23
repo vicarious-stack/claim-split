@@ -15,11 +15,12 @@ const payload = (v) => new Response(JSON.stringify(v), {
   headers: { 'Content-Type': 'application/hal+json; charset=utf-8' }
 });
 const bad = (reason) => ({ kind: 'unavailable', reason });
+const evaluate = (t, o) => evaluatePair(t, o, 'third-party');
 test('true, false and supported types are evaluated, not hardcoded', () => {
-  assert.deepEqual(evaluatePair(tx, op), { kind: 'ready', hash, id, successful: true, type: 'create_account' });
-  assert.deepEqual(evaluatePair({ ...tx, successful: false }, { ...op, transaction_successful: false }),
+  assert.deepEqual(evaluate(tx, op), { kind: 'ready', hash, id, successful: true, type: 'create_account' });
+  assert.deepEqual(evaluate({ ...tx, successful: false }, { ...op, transaction_successful: false }),
     { kind: 'ready', hash, id, successful: false, type: 'create_account' });
-  assert.deepEqual(evaluatePair(tx, { ...op, type: 'set_options' }),
+  assert.deepEqual(evaluate(tx, { ...op, type: 'set_options' }),
     { kind: 'ready', hash, id, successful: true, type: 'set_options' });
 });
 test('unsupported or untyped fields win over a linkage error', () => {
@@ -27,13 +28,13 @@ test('unsupported or untyped fields win over a linkage error', () => {
     { ...op, id: Number(id) }, { ...op, type: 'payment' }, { ...op, transaction_successful: 'true' },
     { ...op, type: null }, [], null
   ]) {
-    assert.deepEqual(evaluatePair({ ...tx, id: otherHash }, wrong), bad('malformed'));
-    assert.deepEqual(evaluatePair({ ...tx, operation_count: 1.5 }, wrong), bad('malformed'));
+    assert.deepEqual(evaluate({ ...tx, id: otherHash }, wrong), bad('malformed'));
+    assert.deepEqual(evaluate({ ...tx, operation_count: 1.5 }, wrong), bad('malformed'));
   }
   for (const wrong of [
     { ...tx, hash: 10 }, { ...tx, operation_count: '1' }, { ...tx, successful: 'true' },
     { ...tx, operation_count: Number.NaN }, { id: hash }, [], null
-  ]) assert.deepEqual(evaluatePair(wrong, op), bad('malformed'));
+  ]) assert.deepEqual(evaluate(wrong, op), bad('malformed'));
 });
 test('check exact transaction ID and hash, operation ID, parent, count and status independently', () => {
   for (const [t, o] of [
@@ -42,7 +43,7 @@ test('check exact transaction ID and hash, operation ID, parent, count and statu
     [tx, { ...op, id: otherId, transaction_hash: otherHash }],
     [{ ...tx, operation_count: 2 }, op], [{ ...tx, operation_count: 1.5 }, op],
     [tx, { ...op, transaction_successful: false }]
-  ]) assert.deepEqual(evaluatePair(t, o), bad('mismatch'));
+  ]) assert.deepEqual(evaluate(t, o), bad('mismatch'));
 });
 test('read exactly two fixed parallel GETs, no-store, no redirect, shared abort signal', async () => {
   const calls = [];
@@ -50,7 +51,7 @@ test('read exactly two fixed parallel GETs, no-store, no redirect, shared abort 
   const check = readHorizon((url, init) => {
     calls.push([url, init]);
     return new Promise((resolve) => pending.push(resolve));
-  });
+  }, 12_000, 'third-party');
   assert.deepEqual(calls.map(([url]) => url), [txPath, opPath]);
   for (const [, init] of calls) {
     assert.equal(init.method, 'GET');
@@ -64,7 +65,7 @@ test('read exactly two fixed parallel GETs, no-store, no redirect, shared abort 
   assert.equal((await check).kind, 'ready');
 });
 test('HTTP/redirect/transport beat malformed, malformed beats linkage', async () => {
-  const check = (a, b) => readHorizon(async (url) => (url === txPath ? a : b)());
+  const check = (a, b) => readHorizon(async (url) => (url === txPath ? a : b)(), 12_000, 'third-party');
   for (const status of [204, 302, 404, 429, 503]) {
     assert.deepEqual(await check(() => new Response(null, { status }), () => payload(null)), bad('transport'));
   }
@@ -90,11 +91,30 @@ test('shared deadline rejects a real HTTP body stall after headers', async () =>
     const root = 'http://127.0.0.1:' + local.address().port;
     const read = (url, init) => fetch(root + (url === txPath ? '/transaction' : '/operation'), init);
     const start = performance.now();
-    assert.deepEqual(await readHorizon(read, 400), bad('transport'));
+    assert.deepEqual(await readHorizon(read, 400, 'third-party'), bad('transport'));
     assert.equal(bodyStarted, true);
     assert.ok(performance.now() - start < 2500);
   } finally {
     local.closeAllConnections();
     await new Promise((resolve) => local.close(resolve));
   }
+});
+test('the project receipt is read by default and evaluated as Manage Data', async () => {
+  const own = {
+    hash: 'dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4',
+    id: '27501165222592513'
+  };
+  const ownTx = { id: own.hash, hash: own.hash, successful: true, operation_count: 1 };
+  const ownOp = { id: own.id, transaction_hash: own.hash, transaction_successful: true, type: 'manage_data' };
+  const urls = [];
+  const result = await readHorizon(async (url) => {
+    urls.push(url);
+    return payload(url.includes('/transactions/') ? ownTx : ownOp);
+  });
+  assert.deepEqual(result, { kind: 'ready', ...own, successful: true, type: 'manage_data' });
+  assert.deepEqual(urls, [
+    'https://horizon-testnet.stellar.org/transactions/' + own.hash,
+    'https://horizon-testnet.stellar.org/operations/' + own.id
+  ]);
+  assert.deepEqual(evaluatePair(tx, op), bad('mismatch'));
 });

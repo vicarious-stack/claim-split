@@ -1,47 +1,42 @@
-# Claim Split · Stellar Hacks: Full Orbit submission draft
+# Claim Split — Stellar Hacks: Full Orbit submission draft
 
-**Draft only. Do not submit.** Based on the organizer’s captured public [Details and requirements](../resources/2026-12-16-stellar-hacks-full-orbit/event.md) and [Official Rules capture](../resources/2026-12-16-stellar-hacks-full-orbit/_raw/dorahacks-rules.md), not an inspected or completed authenticated form. DoraHacks was logged out at the authorized campaign check; no sign-in, eligibility determination, or entry is represented. App build, local browser run and video are **not yet verified**. Revisit the descriptions against the actual verified result before any manual submission; say explicitly what did not work.
+Copy these into the DoraHacks form. Nothing has been filled in or submitted on the platform. Deadline: **2026-12-29 20:00 UTC**.
 
-| Public submission information | Draft |
-|---|---|
+| Field | Value |
+| --- | --- |
 | Project name | Claim Split |
-| One-liner | Claim Split shows student exhibit reviewers which caption statements match a Stellar receipt, which conflict, and which the record cannot support. |
-| Event / category | Stellar Hacks: Full Orbit, single open pool; non-financial education and Testnet data literacy. No separate bounty claimed. |
-| Team | Solo + AI. No individual eligibility or institutional affiliation is asserted. |
-| Technology | Local browser UI and a loopback Node.js ≥ 22.12 / TypeScript 5.9.3 application. Native HTTPS fetch of public Stellar Horizon Testnet records; no Stellar SDK needed. |
-| Event deadline | December 29, 2026, 20:00 UTC per the captured Details; the organizer’s countdown is authoritative. The separate campaign cutoff is December 22, 2026, 22:54:35 UTC. |
+| One-line summary | Claim Split shows student exhibit reviewers which caption statements match a Stellar receipt, which conflict, and which the record cannot support. |
+| Event and track | Stellar Hacks: Full Orbit, open pool (education, Testnet data literacy) |
+| Source code | https://github.com/vicarious-stack/claim-split |
+| Network | Stellar Testnet |
+| Project account | `GCDX52C2L3RKAQZALJS3EQEYOCTPECZYGI42OTRYMQUBRHMTXXYKH44I` |
+| Contract IDs | None. The app reads a classic Stellar transaction; use the hash below. |
+| Stack | TypeScript, Node built-in HTTP and fetch, Horizon Testnet, HTML/CSS |
+| Team | Solo builder with AI assistance. The entrant fills in profile and team fields. |
+| Demo video | None. The event lists it as optional. |
 
-## Project description
+## Description
 
-A successful-looking receipt can make an entire exhibit caption seem trustworthy. Claim Split is designed to let a student exhibit reviewer check three statements in one fictional label. The cited transaction’s status can support the first statement, and the operation type can conflict with the second. Whether a student received a physical prize is outside what this source can show. The planned one-click check reads both exact linked public Testnet records; if either record is unavailable, malformed or fails linkage, neither factual row receives a verdict. There is no automatic caption parsing, wallet, payment verification, real-world inference or chain write.
+A successful receipt can make a whole exhibit label look proven. Claim Split is a small teaching example that judges each sentence of one fictional caption on its own against two public Testnet records: one sentence matches what the record says, one conflicts with it, and one (a student received a physical prize) is something no receipt can show.
 
-## Source repository link
+The default receipt is a transaction this project signed with its own Testnet account. The app reads the transaction and operation live, checks that they belong together, and shows no factual verdict if either cannot be read or validated. A second, labelled third-party receipt shows the same checks on a record the project did not create.
 
-TBD-post-build:public source repository URL
-
-The current repository is private and no open-source license has been added. Owner decision on license and public-source release is required before a manual submission can claim compliance. This draft grants no license. Any separately authorized visibility change is Hub-only and subject to identity and public-content review. Do not represent any private URL or prospective URL as a public-source submission.
-
-## Stellar Testnet reference
-
-Network: **Stellar Testnet**, public, read-only Horizon. [Transaction JSON](https://horizon-testnet.stellar.org/transactions/034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd), transaction hash `034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd`. [Operation JSON](https://horizon-testnet.stellar.org/operations/27442934055964673), operation ID `27442934055964673` under that exact parent hash. The design-time public source observation returned `successful: true` and `type: create_account`, compared to the fictional caption’s “Set Options.” These pre-existing third-party public records are attributed teaching inputs, not entrant-generated transactions, proof of an exhibit or evidence that this application runs. No contract address or deployment is planned. If Testnet becomes unavailable, disclose that rather than substituting a captured result as live.
+The caption is fixed and fictional, only those two receipts can be checked, and the app does not verify payments, identities or physical events.
 
 ## How to run
-
-Planned judge path, to verify on a clean clone before submission:
 
 ```sh
 npm ci --ignore-scripts
 npm start
 ```
 
-Use Node.js 22.12 or later with compatible npm. No environment variables or secrets are required. After setup, the one start command is `npm start`. Open `http://127.0.0.1:4173/` in a normal modern browser and select **Check against Testnet**. The app requires internet access to its two public Horizon Testnet endpoints. This is a planned local loopback URL, not a public live demo or a deployment. The build README will carry the exact **How to run** heading.
+Open http://127.0.0.1:4173/ and select **Check against Testnet**. Node 22.12 or later, internet access, no environment variables. `npm run verify:testnet` re-checks the on-chain evidence.
 
-## Demo video
+## Testnet transaction
 
-TBD-post-build:demo video URL
+- https://stellar.expert/explorer/testnet/tx/dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4
 
-The event makes video optional; the campaign requests one only after actual product/source behavior and separate recording quality checks. No wallet scene. Any upload is Hub-only under the locked authority, with identity, asset digest and unauthenticated access checked.
+## Before pressing Submit
 
-## Manual submission boundary
-
-Verify each public requirement against the finished build, confirm the owner’s licensing/public-source decision and resolve only genuine build outputs. The owner must review applicable eligibility rules and make any manual authenticated entry. Do not upload, flip repository visibility, sign in, publish or submit from this draft.
+- The entrant signs in to DoraHacks and checks eligibility against the [official rules](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules).
+- Run `npm run verify:testnet` once more. A Testnet reset would remove the transaction.

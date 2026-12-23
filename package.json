@@ -3,11 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "npm run build && node dist/start.js",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "npm run build && node --test tests/browser/offline.test.mjs",
+    "test:browser:live": "npm run build && node --test tests/browser/live.test.mjs",
+    "verify:testnet": "npm run build && node scripts/verify-testnet-proof.mjs"
   },
-  "devDependencies": { "@types/node": "22.19.0", "typescript": "5.9.3" }
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "playwright-core": "1.56.1",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
 }

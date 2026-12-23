@@ -14,6 +14,17 @@
       <h1>Claim Split</h1>
       <p class="intro">A receipt can support one sentence without proving the whole label.</p>
     </header>
+    <fieldset id="records">
+      <legend>Receipt to review</legend>
+      <label><input type="radio" name="record" value="project" checked
+        data-hash="dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4" data-id="27501165222592513"
+        data-label="Project receipt, signed by this project's Testnet burner">
+        Project receipt <span>signed by this project's Testnet burner</span></label>
+      <label><input type="radio" name="record" value="third-party"
+        data-hash="034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd" data-id="27442934055964673"
+        data-label="Third-party receipt, not created by this project">
+        Third-party receipt <span>an earlier public sample this project did not create</span></label>
+    </fieldset>
     <section class="instruction" aria-label="Review controls">
       <div class="receipt">
         <strong aria-hidden="true" class="seal">✓</strong>
@@ -30,14 +41,14 @@
         <h2 id="claim-transaction">The cited transaction succeeded.</h2>
         <p id="tx-status" class="status">Not checked yet</p>
         <p id="tx-reason" class="reason"></p>
-        <a id="tx-link" href="https://horizon-testnet.stellar.org/transactions/034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd">Transaction JSON</a>
+        <a id="tx-link" href="https://horizon-testnet.stellar.org/transactions/dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4">Transaction JSON</a>
       </article>
       <article aria-labelledby="claim-operation">
         <p class="index">02 / OPERATION</p>
         <h2 id="claim-operation">The cited operation type was Set Options.</h2>
         <p id="op-status" class="status">Not checked yet</p>
         <p id="op-reason" class="reason"></p>
-        <a id="op-link" href="https://horizon-testnet.stellar.org/operations/27442934055964673">Operation JSON</a>
+        <a id="op-link" href="https://horizon-testnet.stellar.org/operations/27501165222592513">Operation JSON</a>
       </article>
       <article aria-labelledby="claim-physical">
         <p class="index">03 / PHYSICAL CLAIM</p>
@@ -48,6 +59,7 @@
     </section>
     <section id="details" aria-label="Observed source fields" hidden>
       <p class="badge">Live Stellar Testnet · Horizon</p>
+      <p id="details-source"></p>
       <p id="details-tx"></p>
       <p id="details-op"></p>
     </section>

@@ -7,6 +7,8 @@ import { readHorizon } from '../dist/proof.js';
 
 const hash = '034d2566062b20d2334d0219179c53ed3b63981a1870302b09dccf18c8f9cfdd';
 const id = '27442934055964673';
+const ownHash = 'dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4';
+const ownId = '27501165222592513';
 const good = { kind: 'ready', hash, id, successful: true, type: 'create_account' };
 const malformed = () => new Response('null', { headers: { 'Content-Type': 'application/json' } });
 const tx = { id: hash, hash, successful: true, operation_count: 1 };
@@ -24,7 +26,8 @@ async function using(server, visit) {
 }
 test('initial page and assets make no Horizon call; narrow route has no parameters or alternative methods', async () => {
   let count = 0;
-  const server = createClaimServer(async () => { count++; return good; });
+  const asked = [];
+  const server = createClaimServer(async (record) => { count++; asked.push(record); return good; });
   await using(server, async (base) => {
     const page = await fetch(base + '/');
     assert.equal(page.status, 200);
@@ -32,8 +35,9 @@ test('initial page and assets make no Horizon call; narrow route has no paramete
     assert.match(html, /Illustration, not evidence/);
     assert.match(html, /Check against Testnet/);
     assert.equal((html.match(/Not checked yet/g) ?? []).length, 3);
-    assert.ok(html.includes('https://horizon-testnet.stellar.org/transactions/' + hash));
-    assert.ok(html.includes('https://horizon-testnet.stellar.org/operations/' + id));
+    assert.ok(html.includes('href="https://horizon-testnet.stellar.org/transactions/' + ownHash + '"'));
+    assert.ok(html.includes('href="https://horizon-testnet.stellar.org/operations/' + ownId + '"'));
+    assert.ok(html.includes('data-hash="' + hash + '" data-id="' + id + '"'));
     for (const url of ['/page.js', '/style.css']) assert.equal((await fetch(base + url)).status, 200);
     assert.equal((await fetch(base + '/api/check?url=elsewhere')).status, 404);
     assert.equal((await fetch(base + '/api/check', { method: 'POST' })).status, 405);
@@ -43,6 +47,8 @@ test('initial page and assets make no Horizon call; narrow route has no paramete
     assert.equal(checked.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await checked.json(), good);
     assert.equal(count, 1);
+    await (await fetch(base + '/api/check/third-party')).json();
+    assert.deepEqual(asked, ['project', 'third-party']);
   });
 });
 test('actual adapter + local app path preserves competing-error categories and aborts a stalled body', async () => {
@@ -62,7 +68,7 @@ test('actual adapter + local app path preserves competing-error categories and a
         if (which === 1) return isTx ? malformed() : answer(wrongOp);
         if (which === 2) return answer(isTx ? tx : wrongOp);
         return isTx ? fetch(stallRoot, init) : answer(wrongOp);
-      }, which === 3 ? 400 : 1000);
+      }, which === 3 ? 400 : 1000, 'third-party');
     };
     await using(createClaimServer(checker), async (base) => {
       for (const reason of ['transport', 'malformed', 'mismatch', 'transport']) {

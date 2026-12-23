@@ -1,0 +1,20 @@
+{
+  "network": "Stellar Testnet",
+  "account": "GCDX52C2L3RKAQZALJS3EQEYOCTPECZYGI42OTRYMQUBRHMTXXYKH44I",
+  "transactions": [
+    {
+      "hash": "dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4",
+      "ledger": 6403114,
+      "closedAt": "2026-12-23T15:20:28Z",
+      "sourceAccount": "GCDX52C2L3RKAQZALJS3EQEYOCTPECZYGI42OTRYMQUBRHMTXXYKH44I",
+      "envelopeXdr": "AAAAAgAAAACHfuhaXuKgQyBaZbJAmHCm8gs4MjmnTjhkKBidk73wowAAJxAAYbQgAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAKAAAAE2NsYWltLXNwbGl0LWV4aGliaXQAAAAAAQAAAAhwcmFjdGljZQAAAAAAAAABk73wowAAAEDw0DE5WbzVnQuFCo7F304t3Bv2VChSqavfokO62mP/nvEIsSJmJ/GisU+XiSFoCYXb1n/U/7e4MonAOOADSEQB",
+      "operations": [
+        {
+          "id": "27501165222592513",
+          "type": "manage_data",
+          "name": "claim-split-exhibit"
+        }
+      ]
+    }
+  ]
+}
