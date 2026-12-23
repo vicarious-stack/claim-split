@@ -33,5 +33,5 @@ The owner approved a Testnet burner, a project-owned Testnet transaction, an MIT
 | Create the project receipt | `stellar tx new manage-data`, signed by the burner | Done. Transaction `dd72b50a01f2b026860440f2d4995564a517397a2a83736a984704b6e92ecfd4`, saved in [testnet-proof.json](testnet-proof.json). `npm run verify:testnet` passed. |
 | MIT license | `LICENSE` | Done. |
 | History and content scan | `git log --all -p` searched for keys, tokens, emails and local paths | Done. Only placeholder and noreply author addresses; no secrets or personal data found. |
-| Make the source public | `gh repo edit --visibility public`, then an anonymous clone | Approved; run after this commit. |
+| Make the source public | `gh repo edit --visibility public`, then an anonymous clone | Pending. The build session's permission mode blocked the change; the owner runs it or approves it. |
 | Fill and submit the DoraHacks entry | Entrant's own browser with [submission-draft.md](submission-draft.md) | Open. Owner only: sign-in, form and Submit. |
