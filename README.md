@@ -5,6 +5,8 @@ Check three sentences from an exhibit caption against one Stellar Testnet receip
 
 ![The three verdicts after a live check](docs/evidence/claim-split-testnet.png)
 
+[Watch the demo video](https://github.com/vicarious-stack/claim-split/releases/tag/demo-walkthrough) (2:03, captioned MP4).
+
 ## What it does
 
 A successful receipt can make a whole exhibit label look proven. Claim Split is a small teaching example for a student exhibit reviewer. It takes one fictional caption and judges each sentence on its own:
@@ -64,7 +66,7 @@ npm run verify:testnet
 - Only the two receipts above can be checked.
 - It does not verify payments, identify people or infer anything physical.
 - The project's record is a placeholder Manage Data entry made for this example.
-- There is no smart contract, hosted deployment or demo video.
+- There is no smart contract or hosted deployment.
 
 ## Tech stack
 
